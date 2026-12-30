@@ -1,0 +1,2955 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="围绕 AI 立法、条款模拟、规则形式化、法律模型与评测基准的公开研究项目目录，汇编论文、源代码及实验记录。">
+<title>法律与立法模型调研｜Prakāśa</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --navy:#061b3c;
+  --navy-deep:#04132b;
+  --navy-mid:#0c2852;
+  --bg:#f7f9fc;
+  --surface:#ffffff;
+  --surface-alt:#f9fbfd;
+  --ink:#0f223d;
+  --ink-body:#32455e;
+  --muted:#5c6f87;
+  --blue:#185bc1;
+  --blue-hover:#124699;
+  --blue-soft:#eef4fc;
+  --blue-line:#cadbf4;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --chip-bg:#f1f5f9;
+  --chip-ink:#334155;
+  --chip-line:#d8e1ec;
+  --radius:10px;
+  --radius-sm:7px;
+  --shadow-sm:0 1px 2px rgba(15,34,61,.04),0 2px 6px rgba(15,34,61,.025);
+  --maxw:1160px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-hover);text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:2px;
+}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:.87em;
+  background:#eef3f9;
+  color:#173154;
+  padding:1px 5px;
+  border-radius:4px;
+  overflow-wrap:anywhere;
+}
+.container{width:min(var(--maxw),92%);margin:0 auto;position:relative}
+
+/* ===== Header ===== */
+header.site-header{
+  background:linear-gradient(125deg,var(--navy-deep) 0%,var(--navy) 56%,var(--navy-mid) 100%);
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+header.site-header canvas{
+  position:absolute;
+  width:46%;
+  height:100%;
+  right:0;
+  top:0;
+  pointer-events:none;
+  opacity:.82;
+}
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  height:58px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.brand{
+  font:600 21px/1 Georgia,"Times New Roman",serif;
+  letter-spacing:.01em;
+  color:#fff;
+}
+.top-bar a{
+  font-size:13px;
+  color:#cfe0fa;
+  padding:6px 10px;
+  border-radius:6px;
+  transition:background .15s,color .15s;
+}
+.top-bar a:hover{
+  background:rgba(255,255,255,.09);
+  color:#fff;
+  text-decoration:none;
+}
+.masthead{
+  padding:30px 0 36px;
+  max-width:780px;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:#9ec0f8;
+  margin-bottom:10px;
+}
+.kicker::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#6aa6ff;
+}
+h1{
+  font-size:clamp(27px,3.4vw,40px);
+  line-height:1.22;
+  letter-spacing:-.022em;
+  margin:0;
+  font-weight:700;
+}
+.masthead .subtitle{
+  margin:12px 0 0;
+  font-size:15.5px;
+  line-height:1.68;
+  color:#c9dcf7;
+  max-width:700px;
+}
+.hero-metrics{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:20px;
+}
+.hero-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(196,220,255,.22);
+  color:#ecf3ff;
+  font-size:13px;
+  font-weight:500;
+}
+.hero-pill strong{color:#fff;font-weight:700}
+
+/* ===== Sticky Navigation ===== */
+nav.main-nav{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 2px 8px rgba(15,34,61,.035);
+}
+.nav-inner{
+  width:min(var(--maxw),92%);
+  margin:0 auto;
+  display:flex;
+  gap:4px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  white-space:nowrap;
+  padding:0 2px;
+}
+.nav-inner::-webkit-scrollbar{display:none}
+nav.main-nav a{
+  color:#4c5f78;
+  padding:13px 10px 10px;
+  font-size:13.3px;
+  font-weight:500;
+  border-bottom:2px solid transparent;
+  transition:color .15s,border-color .15s;
+  flex:0 0 auto;
+}
+nav.main-nav a:hover{
+  color:var(--blue);
+  text-decoration:none;
+}
+nav.main-nav a.active{
+  color:var(--blue);
+  font-weight:600;
+  border-bottom-color:var(--blue);
+}
+nav.main-nav .nav-count{
+  font-size:11.5px;
+  color:var(--muted);
+  margin-left:3px;
+  font-weight:500;
+}
+nav.main-nav a.active .nav-count{color:var(--blue)}
+
+/* ===== Main Content & Sections ===== */
+main.container{padding-bottom:54px}
+section.report-section{
+  padding:38px 0 4px;
+}
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+.section-head h2{
+  font-size:21.5px;
+  line-height:1.32;
+  letter-spacing:-.018em;
+  margin:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--ink);
+}
+.section-num{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.04em;
+  color:var(--blue);
+  background:var(--blue-soft);
+  border:1px solid var(--blue-line);
+  padding:2px 8px;
+  border-radius:5px;
+}
+.section-desc{
+  margin:6px 0 0;
+  font-size:13.8px;
+  color:var(--muted);
+  max-width:780px;
+}
+.section-counter{
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--muted);
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:4px 10px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+
+/* ===== Overview Table ===== */
+.overview-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+.overview-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13.5px;
+  line-height:1.62;
+}
+.overview-table thead th{
+  text-align:left;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--muted);
+  background:#f1f5f9;
+  padding:11px 16px;
+  border-bottom:1px solid var(--line);
+  white-space:nowrap;
+}
+.overview-table tbody td{
+  padding:13px 16px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+  color:var(--ink-body);
+}
+.overview-table tbody tr:last-child td{border-bottom:none}
+.overview-table tbody tr:hover{background:#fbfdff}
+.overview-sec-link{
+  font-weight:600;
+  color:var(--ink);
+  display:inline-flex;
+  align-items:baseline;
+  gap:6px;
+  line-height:1.45;
+}
+.overview-sec-link:hover{color:var(--blue);text-decoration:none}
+.overview-sec-link .sec-idx{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11.5px;
+  color:var(--blue);
+  font-weight:700;
+}
+.overview-sec-count{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+  font-weight:400;
+}
+.overview-paths{
+  color:var(--ink);
+  font-weight:500;
+}
+.overview-note{
+  margin:0;
+  padding:11px 16px;
+  background:var(--surface-alt);
+  border-top:1px solid var(--line);
+  font-size:12.8px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* ===== Directory Interactive Toolbar ===== */
+.toolbar-wrap{
+  margin-top:28px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px 20px;
+  box-shadow:var(--shadow-sm);
+}
+.toolbar-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.search-box{
+  position:relative;
+  flex:1 1 320px;
+  max-width:490px;
+}
+.search-box input{
+  width:100%;
+  height:38px;
+  padding:0 34px 0 36px;
+  border:1px solid var(--line-strong);
+  border-radius:8px;
+  background:var(--surface-alt);
+  color:var(--ink);
+  font:inherit;
+  font-size:13.5px;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.search-box input:focus{
+  background:#fff;
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(24,91,193,.1);
+  outline:none;
+}
+.search-icon{
+  position:absolute;
+  left:11px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  font-size:14px;
+  pointer-events:none;
+}
+.search-clear{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  width:22px;
+  height:22px;
+  border:none;
+  border-radius:50%;
+  background:#e2e8f0;
+  color:#334761;
+  cursor:pointer;
+  font-size:13px;
+  line-height:1;
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+.search-clear.show{display:inline-flex}
+.search-clear:hover{background:#cbd5e1}
+.toolbar-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.result-status{
+  font-size:13px;
+  color:var(--muted);
+  font-weight:500;
+  margin-right:4px;
+}
+.result-status strong{color:var(--ink)}
+.btn{
+  height:34px;
+  padding:0 12px;
+  border:1px solid var(--line-strong);
+  border-radius:7px;
+  background:#fff;
+  color:var(--ink);
+  font:inherit;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.btn:hover{
+  background:var(--surface-alt);
+  border-color:#94a3b8;
+}
+.btn-reset{
+  color:var(--blue);
+  border-color:var(--blue-line);
+  background:var(--blue-soft);
+  display:none;
+}
+.btn-reset.show{display:inline-flex;align-items:center}
+.btn-reset:hover{background:#ddeaff}
+.filter-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+.filter-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 12px;
+  border-radius:999px;
+  border:1px solid var(--line-strong);
+  background:#fff;
+  color:var(--ink-body);
+  font:inherit;
+  font-size:12.5px;
+  font-weight:500;
+  cursor:pointer;
+  transition:all .15s;
+}
+.filter-chip:hover{
+  border-color:var(--blue);
+  color:var(--blue);
+}
+.filter-chip.active{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:#fff;
+  font-weight:600;
+}
+.filter-chip .chip-n{
+  font-size:11.5px;
+  opacity:.78;
+}
+.empty-state{
+  display:none;
+  margin:24px 0;
+  padding:40px 24px;
+  background:var(--surface);
+  border:1px dashed var(--line-strong);
+  border-radius:var(--radius);
+  text-align:center;
+}
+.empty-state.show{display:block}
+.empty-state p{margin:0 0 14px;color:var(--muted);font-size:14px}
+
+/* ===== Neutral Badges & Metric Pills ===== */
+.tech-tag{
+  display:inline-flex;
+  align-items:center;
+  font-size:11.5px;
+  font-weight:500;
+  line-height:1.25;
+  padding:2.5px 8px;
+  border-radius:5px;
+  background:var(--chip-bg);
+  color:var(--chip-ink);
+  border:1px solid var(--chip-line);
+  white-space:nowrap;
+}
+.metric-pill{
+  display:inline-flex;
+  align-items:center;
+  font-size:12px;
+  font-weight:500;
+  color:#1f3b60;
+  background:var(--blue-soft);
+  border:1px solid #d6e3f5;
+  padding:2.5px 9px;
+  border-radius:5px;
+  line-height:1.4;
+}
+
+/* ===== Catalog Cards (3-Column Layout) ===== */
+.catalog-list{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+.catalog-item{
+  display:grid;
+  grid-template-columns:22% minmax(0,1fr) 23%;
+  column-gap:2.8%;
+  padding:22px 24px;
+  border-top:1px solid var(--line);
+  align-items:start;
+  transition:background .15s;
+}
+.catalog-item:first-child{border-top:none}
+.catalog-item:hover{background:#fcfdff}
+.catalog-item.is-hidden{display:none}
+.report-section.is-hidden{display:none}
+
+/* Left Column */
+.col-left h3{
+  font-size:17px;
+  line-height:1.36;
+  margin:0;
+  letter-spacing:-.014em;
+  color:var(--ink);
+  transition:color .15s;
+}
+.catalog-item:hover .col-left h3{color:var(--blue)}
+.meta-org{
+  display:block;
+  font-size:12.5px;
+  color:var(--muted);
+  margin-top:5px;
+  line-height:1.48;
+}
+.item-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:9px;
+}
+
+/* Middle Column */
+.col-mid .lead-summary{
+  margin:0;
+  font-size:14.4px;
+  line-height:1.74;
+  color:var(--ink-body);
+}
+.col-mid .lead-summary strong{color:var(--ink);font-weight:600}
+.metrics{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:10px;
+}
+
+/* Details inside Middle Column */
+details.item-details{
+  margin-top:12px;
+}
+details.item-details > summary{
+  cursor:pointer;
+  color:var(--blue);
+  font-size:12.8px;
+  font-weight:600;
+  list-style:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px 4px 8px;
+  border-radius:6px;
+  background:var(--blue-soft);
+  border:1px solid transparent;
+  transition:background .15s,border-color .15s;
+}
+details.item-details > summary::-webkit-details-marker{display:none}
+details.item-details > summary::before{
+  content:"＋";
+  font-weight:700;
+  font-size:11.5px;
+}
+details.item-details[open] > summary::before{content:"−"}
+details.item-details > summary:hover{
+  background:#e2eeff;
+  border-color:var(--blue-line);
+}
+details.item-details[open] > summary{
+  margin-bottom:13px;
+  background:#e6f0ff;
+  border-color:var(--blue-line);
+}
+.detail-body{
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:15px 17px;
+  font-size:13.7px;
+  line-height:1.82;
+  color:var(--ink-body);
+}
+.detail-body p{margin:0 0 10px}
+.detail-body p:last-child{margin-bottom:0}
+.detail-body strong{color:var(--ink)}
+.detail-body ul{margin:6px 0 12px;padding-left:20px}
+.detail-body li{margin-bottom:6px}
+.sources{
+  margin-top:10px;
+  padding-top:9px;
+  border-top:1px dashed var(--line);
+  font-size:12.4px;
+  color:var(--muted);
+}
+
+/* Right Column */
+.col-right{
+  font-size:13px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  overflow-wrap:anywhere;
+}
+.bench-scope{
+  display:inline-flex;
+  align-items:center;
+  font-size:11.5px;
+  font-weight:500;
+  padding:3.5px 8.5px;
+  border-radius:5px;
+  width:fit-content;
+  line-height:1.38;
+  background:#f3f6fa;
+  color:#475569;
+  border:1px solid #d7e0eb;
+}
+.repo-card{
+  display:block;
+  padding:8px 11px;
+  border-radius:7px;
+  border:1px solid var(--line-strong);
+  background:#fff;
+  color:var(--ink);
+  transition:border-color .15s,background .15s;
+}
+.repo-card:hover{
+  border-color:var(--blue);
+  background:var(--blue-soft);
+  text-decoration:none;
+  color:var(--ink);
+}
+.repo-card .gh-kicker{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:var(--blue);
+  margin-bottom:2px;
+}
+.repo-card .gh-name{
+  display:block;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.35;
+}
+.no-repo{
+  display:inline-block;
+  font-size:12px;
+  color:var(--muted);
+  background:#f1f5f9;
+  border:1px solid var(--line);
+  padding:4px 9px;
+  border-radius:5px;
+  width:fit-content;
+}
+.link-list{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.link-list a{
+  font-size:12.7px;
+  line-height:1.45;
+  width:fit-content;
+}
+
+/* MaLAB & Archive internal styles */
+.stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin:12px 0 14px;
+}
+.stats > div{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:8px 14px;
+  min-width:92px;
+}
+.stats dt{font-size:12px;color:var(--muted)}
+.stats dd{margin:2px 0 0;font-size:17px;font-weight:700;color:var(--ink)}
+.chapter{margin-top:14px}
+.chapter h3{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.lede{font-size:13.8px;color:var(--muted);margin:0 0 11px}
+.provenance{font-size:12.5px;color:var(--muted);margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)}
+
+/* ===== Archive Section ===== */
+#archive .archive-wrap{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  padding:6px 22px 14px;
+}
+#archive details{
+  border-top:1px solid var(--line);
+  padding:10px 0;
+}
+#archive details:first-of-type{border-top:none}
+#archive details > summary{
+  cursor:pointer;
+  font-size:15px;
+  font-weight:600;
+  color:var(--ink);
+  padding:8px 4px;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+#archive details > summary::-webkit-details-marker{display:none}
+#archive details > summary::before{
+  content:"＋";
+  color:var(--blue);
+  font-weight:700;
+}
+#archive details[open] > summary::before{content:"−"}
+#archive details > summary:hover{color:var(--blue)}
+#archive section{padding:12px 6px 14px}
+#archive section h2{font-size:18.5px;margin:0 0 8px}
+#archive .index{
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  margin:14px 0 18px;
+  background:var(--surface-alt);
+}
+#archive .index .labels,
+#archive .index a{
+  display:grid;
+  grid-template-columns:22% 38% 34% 6%;
+  gap:10px;
+  padding:10px 14px;
+  align-items:center;
+  font-size:13px;
+}
+#archive .index .labels{
+  background:#edf2f8;
+  font-weight:600;
+  color:var(--muted);
+  font-size:12px;
+}
+#archive .index a{
+  border-top:1px solid var(--line);
+  color:var(--ink-body);
+  background:#fff;
+  text-decoration:none;
+}
+#archive .index a:hover{background:var(--blue-soft);color:var(--ink)}
+#archive .index a b{color:var(--ink)}
+#archive .index a i{font-style:normal;color:var(--blue);text-align:right;font-weight:700}
+#archive .chapter{
+  padding:14px 16px;
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  margin-top:12px;
+}
+#archive .chapter h3{font-size:15.5px;margin:0 0 8px}
+#archive .chapter p,#archive .chapter li{font-size:13.7px;line-height:1.8;color:var(--ink-body);margin:0 0 10px}
+#archive .chapter p:last-child{margin-bottom:0}
+#archive table{
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0;
+  font-size:13.5px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:8px;
+  overflow:hidden;
+}
+#archive th,#archive td{
+  text-align:left;
+  padding:10px 14px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+#archive thead th{background:#eef3f9;color:var(--ink);font-weight:600}
+#archive tbody th{color:var(--ink);font-weight:600;width:18%}
+
+/* ===== Footer ===== */
+footer.site-footer{
+  border-top:1px solid var(--line);
+  background:#fff;
+  padding:24px 0;
+  font-size:13px;
+  color:var(--muted);
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+/* ===== Responsive ===== */
+@media(max-width:980px){
+  .catalog-item{grid-template-columns:25% minmax(0,1fr) 25%}
+}
+@media(max-width:760px){
+  header.site-header canvas{opacity:.32;width:62%}
+  .masthead{padding:22px 0 26px}
+  .masthead .subtitle{font-size:14.2px}
+  .overview-table thead{display:none}
+  .overview-table,
+  .overview-table tbody,
+  .overview-table tr,
+  .overview-table td{display:block;width:100%}
+  .overview-table tbody tr{
+    padding:12px 14px;
+    border-bottom:1px solid var(--line);
+  }
+  .overview-table tbody tr:last-child{border-bottom:none}
+  .overview-table tbody td{
+    border:none;
+    padding:4px 0;
+  }
+  .overview-table tbody td[data-label]::before{
+    content:attr(data-label) "：";
+    font-weight:600;
+    color:var(--muted);
+    font-size:12px;
+  }
+  .overview-table tbody td:first-child::before{content:none}
+  .catalog-item{grid-template-columns:1fr;gap:14px;padding:18px 16px}
+  .col-right{
+    flex-direction:row;
+    flex-wrap:wrap;
+    align-items:center;
+    padding-top:10px;
+    border-top:1px dashed var(--line);
+  }
+  .link-list{flex-direction:row;flex-wrap:wrap;gap:8px 14px}
+  #archive .index .labels{display:none}
+  #archive .index a{grid-template-columns:1fr;gap:4px}
+  #archive .index a i{display:none}
+  #archive table,#archive thead,#archive tbody,#archive tr,#archive th,#archive td{display:block;width:100%}
+  #archive thead{display:none}
+  #archive tbody tr{border-bottom:1px solid var(--line);padding:8px 10px}
+  #archive tbody th,#archive tbody td{border:none;padding:3px 0;width:100%}
+  .toolbar-wrap{padding:14px 14px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <canvas aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="top-bar">
+      <span class="brand">Prakāśa</span>
+      <a href="https://prakasa-labs.github.io/prakasa-research/" target="_blank" rel="noopener noreferrer">主体间公理调研 ↗</a>
+    </div>
+    <div class="masthead">
+      <div class="kicker">Prakāśa Research · 公开资料汇编</div>
+      <h1>法律与立法模型调研</h1>
+      <p class="subtitle">围绕 AI 立法、条款模拟、规则形式化、法律模型与评测基准的公开研究项目目录 · 论文、源代码及实验记录</p>
+      <div class="hero-metrics" aria-label="调研覆盖统计">
+        <span class="hero-pill"><strong>33</strong> 个研究项目</span>
+        <span class="hero-pill"><strong>25</strong> 项含 GitHub 源码</span>
+        <span class="hero-pill"><strong>12</strong> 组评测基准</span>
+        <span class="hero-pill"><strong>6</strong> 个研究板块</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Sticky 主导航栏 -->
+<nav class="main-nav" aria-label="页面导航">
+  <div class="nav-inner">
+    <a href="#overview" class="active">目录总览</a>
+    <a href="#deliberation">民意聚合与立宪<span class="nav-count">(3)</span></a>
+    <a href="#formal">形式化与规则代码<span class="nav-count">(5)</span></a>
+    <a href="#simulation">模拟与制度演化<span class="nav-count">(8)</span></a>
+    <a href="#benchmark">评测基准<span class="nav-count">(12)</span></a>
+    <a href="#models">法律模型与产品<span class="nav-count">(4)</span></a>
+    <a href="#followup">事后追踪<span class="nav-count">(1)</span></a>
+    <a href="#archive">研究存档</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- 调研目录总览表（纯客观索引） -->
+  <section class="report-section" id="overview">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">总览</span>调研目录索引</h2>
+        <p class="section-desc">按研究对象整理的 6 个板块索引，涵盖技术路径、代表项目及本轮检索到的公开验证方式与 Bench 覆盖情况。</p>
+      </div>
+    </div>
+
+    <div class="overview-card">
+      <table class="overview-table">
+        <thead>
+          <tr>
+            <th scope="col" style="width:20%">研究板块（项目数）</th>
+            <th scope="col" style="width:21%">涵盖的技术路径</th>
+            <th scope="col" style="width:24%">代表项目</th>
+            <th scope="col" style="width:35%">本轮检索到的公开验证方式与 Bench 覆盖情况</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <a class="overview-sec-link" href="#deliberation" data-jump="#deliberation"><span class="sec-idx">01</span>民意聚合与集体立宪</a>
+              <span class="overview-sec-count">3 项 · 均含 GitHub 源码</span>
+            </td>
+            <td data-label="技术路径" class="overview-paths">民意聚类、社会选择算法、奖励模型 + LLM、宪法对齐微调</td>
+            <td data-label="代表项目">Habermas Machine、Collective Constitutional AI (CCAI)、Polis / vTaiwan &amp; T3C</td>
+            <td data-label="验证方式与 Bench">大规模随机对照实验（RCT）、公开人口抽样投票、BBQ 偏见测试及公开协商跟进记录；本轮未检索到统一的立法民意 Bench。</td>
+          </tr>
+          <tr>
+            <td>
+              <a class="overview-sec-link" href="#formal" data-jump="#formal"><span class="sec-idx">02</span>形式化验证与规则即代码</a>
+              <span class="overview-sec-count">5 项 · 含 3 项 GitHub 源码</span>
+            </td>
+            <td data-label="技术路径" class="overview-paths">DSL 编译器、F* / s(CASP) / 时间自动机、SMT (Z3)、LLM 自动形式化与红队实验</td>
+            <td data-label="代表项目">Catala、Law&amp;Order &amp; Law to Code、Blawx / L4、L4L、Ambiguous Loophole Exploitation</td>
+            <td data-label="验证方式与 Bench">编译器验证与生产系统对账、税表基准（TaxCalcBench）、法律场景单元测试与断言核查、控制变量 CoT 对比实验。</td>
+          </tr>
+          <tr>
+            <td>
+              <a class="overview-sec-link" href="#simulation" data-jump="#simulation"><span class="sec-idx">03</span>条款模拟与多智能体制度演化</a>
+              <span class="overview-sec-count">8 项 · 含 7 项 GitHub 源码</span>
+            </td>
+            <td data-label="技术路径" class="overview-paths">微观模拟规则引擎、双层强化学习、LLM 多智能体沙盒与遗传演化</td>
+            <td data-label="代表项目">PolicyEngine、OpenFisca、Tax-Calculator、The AI Economist、Constitutional Evolution、CRSEC、PAA / Senate Sim、Artificial Leviathan / CMAG</td>
+            <td data-label="验证方式与 Bench">规则引擎采用案例单元测试与 NBER TAXSIM 交叉核对；议员模拟以国会历史点名投票核对；其余多在受控虚拟环境评估（对应 1 项政策模拟基准 PolicySimEval）。</td>
+          </tr>
+          <tr>
+            <td>
+              <a class="overview-sec-link" href="#benchmark" data-jump="#benchmark"><span class="sec-idx">04</span>立法、合规与法律评测基准</a>
+              <span class="overview-sec-count">12 项 · 含 11 项 GitHub 源码</span>
+            </td>
+            <td data-label="技术路径" class="overview-paths">评测数据集、规则/代码转译题集、RAG 字符溯源、多模型仲裁与榜单</td>
+            <td data-label="代表项目">PolicySimEval、LaborBench、CLAUSE、LexDrafter、SARA / Catala Bench、AIReg-Bench / ObliQA / CompliBench、BillSum / VLegal-Bench、TaxCalcBench、LegalBench、LegalBench-RAG、Large Legal Fictions、MaLAB</td>
+            <td data-label="验证方式与 Bench">12 组公开 Bench 覆盖政策模拟、州法抽取、合同法规冲突、术语起草、税法推理与计算、合规审查、判例幻觉与法律文书；本轮未检索到评测「整部新法起草质量」「跨法典合宪冲突」或「颁布后自动修法闭环」的公开基准。</td>
+          </tr>
+          <tr>
+            <td>
+              <a class="overview-sec-link" href="#models" data-jump="#models"><span class="sec-idx">05</span>法律模型与商业产品</a>
+              <span class="overview-sec-count">4 项 · 含 1 项 GitHub 源码</span>
+            </td>
+            <td data-label="技术路径" class="overview-paths">领域继续预训练、监督微调、商业 RAG 与多步法律 Agent 工作流</td>
+            <td data-label="代表项目">Lawma、SaulLM、Harvey、CoCounsel</td>
+            <td data-label="验证方式与 Bench">判例分类标签比对、LegalBench-Instruct、厂商自建实务任务量表（Legal Agent Benchmark 2.0）及第三方学术机构独立引用核查。</td>
+          </tr>
+          <tr>
+            <td>
+              <a class="overview-sec-link" href="#followup" data-jump="#followup"><span class="sec-idx">06</span>实施后实证追踪</a>
+              <span class="overview-sec-count">1 项 · 统计追踪研究</span>
+            </td>
+            <td data-label="技术路径" class="overview-paths">受控中断时间序列统计追踪、财政预测与实施数据对照</td>
+            <td data-label="代表项目">英国软饮料征费实证研究（PLOS Medicine &amp; 英国 OBR）</td>
+            <td data-label="验证方式与 Bench">真实超市长期商品观测数据与政府财政报告统计口径对照；本轮未检索到针对「实施后因果归因与自动修法」的公开 AI Bench。</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="overview-note">口径说明：本页仅汇编公开论文、代码仓库与官方档案中作者报告的数据与方法，未独立重跑实验，亦不作可行性或立项结论。</p>
+    </div>
+  </section>
+
+  <!-- 交互式目录工具栏 -->
+  <div class="toolbar-wrap" id="directory-controls" role="region" aria-label="研究项目筛选与搜索">
+    <div class="toolbar-top">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="搜索项目名、机构、方法、Bench 或数值（按 / 聚焦）…" aria-label="搜索研究项目">
+        <button type="button" class="search-clear" id="search-clear" aria-label="清除搜索">×</button>
+      </div>
+      <div class="toolbar-actions">
+        <span class="result-status" id="result-status">显示 <strong>33</strong> / 33 项</span>
+        <button type="button" class="btn btn-reset" id="btn-reset">重置筛选</button>
+        <button type="button" class="btn" id="btn-expand-all">全部展开</button>
+        <button type="button" class="btn" id="btn-collapse-all">全部收起</button>
+      </div>
+    </div>
+    <div class="filter-row" role="group" aria-label="按技术路线与来源筛选">
+      <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">全部 <span class="chip-n">(33)</span></button>
+      <button type="button" class="filter-chip" data-filter="github" aria-pressed="false">含 GitHub 源码 <span class="chip-n"></span></button>
+      <button type="button" class="filter-chip" data-filter="bench" aria-pressed="false">评测基准 Bench <span class="chip-n"></span></button>
+      <button type="button" class="filter-chip" data-filter="agent" aria-pressed="false">多智能体 / Agent <span class="chip-n"></span></button>
+      <button type="button" class="filter-chip" data-filter="formal" aria-pressed="false">形式化 / 规则代码 <span class="chip-n"></span></button>
+      <button type="button" class="filter-chip" data-filter="llm" aria-pressed="false">语言模型 / RAG <span class="chip-n"></span></button>
+    </div>
+  </div>
+
+  <div class="empty-state" id="empty-state" role="status">
+    <p>没有匹配当前搜索词与筛选条件的研究项目。</p>
+    <button type="button" class="btn btn-reset show" id="btn-empty-reset">重置全部筛选</button>
+  </div>
+
+  <!-- ==================== 板块 1：民意聚合与集体立宪 ==================== -->
+  <section class="report-section catalog-section" id="deliberation" data-total="3">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">01</span>民意聚合与集体立宪</h2>
+        <p class="section-desc">面向公众协商、观点聚类与原则规则提炼的算法实验与开源平台。</p>
+      </div>
+      <span class="section-counter" data-section-counter>3 项</span>
+    </div>
+
+    <div class="catalog-list">
+      <!-- 5 -->
+      <article class="catalog-item" id="habermas" data-tags="github llm">
+        <div class="col-left">
+          <h3>Habermas Machine</h3>
+          <small class="meta-org">AI 辅助群体协商 · Google DeepMind · <em>Science</em> 2024</small>
+          <div class="item-tags">
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">结合生成模型、个性化奖励模型与社会选择规则，在英国 <strong>N = 5,734</strong> 随机对照试验及虚拟公民议会中为小组撰写并迭代共同声明。论文报告 56% 的小组偏好 AI 生成声明胜过人类调解员，讨论后群体共识比例提升约 8 个百分点。</p>
+          <div class="metrics">
+            <span class="metric-pill">N = 5,734 英国 RCT</span>
+            <span class="metric-pill">56% 偏好 AI 声明</span>
+            <span class="metric-pill">群体共识 +8 pp</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>招募 5,734 名具英国人口代表性的真实参与者，围绕堕胎、移民、气候税、最低工资、托育等公共政策议题提交个人观点、批评意见并对候选共同声明排序。</p>
+              <p><strong>方法与搭建：</strong>生成模型依据成员初始观点起草多份候选共同声明；个性化奖励模型预测各成员对候选文本的偏好排序；随后通过 Schulze 等社会选择聚合规则筛选出候选声明，并结合成员反馈进行第二轮修订。</p>
+              <p><strong>验证过程与结果：</strong>双盲对照中，56% 的小组选择 AI 共同声明而非人类调解员撰写的版本；外部评委在清晰度、信息量与中立性维度上给 AI 声明打出更高分，参与者讨论后的观点分歧较讨论前收窄约 8 个百分点。</p>
+              <p><strong>适用范围与公开边界：</strong>产出文本为小组原则性共同声明，不涉及正式成文法的权利义务条文编纂；公开仓库包含偏好与排序研究数据及提示版实现，未公开原论文底层闭源模型权重。</p>
+              <p class="sources"><a href="https://doi.org/10.1126/science.adq2852" target="_blank" rel="noopener noreferrer">Science 原论文</a> · <a href="https://deepmind.google/research/publications/65220/" target="_blank" rel="noopener noreferrer">DeepMind 研究页</a> · <a href="https://github.com/google-deepmind/habermas_machine" target="_blank" rel="noopener noreferrer">GitHub 数据与实现</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <a class="repo-card" href="https://github.com/google-deepmind/habermas_machine" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">google-deepmind/habermas_machine</span>
+          </a>
+          <div class="link-list">
+            <a href="https://doi.org/10.1126/science.adq2852" target="_blank" rel="noopener noreferrer">Science 论文 ↗</a>
+            <a href="https://deepmind.google/research/publications/65220/" target="_blank" rel="noopener noreferrer">DeepMind 发布页 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 6 -->
+      <article class="catalog-item" id="ccai" data-tags="github llm">
+        <div class="col-left">
+          <h3>Collective Constitutional AI (CCAI)</h3>
+          <small class="meta-org">公众参与模型规则制定 · Anthropic &amp; CIP · ACM FAccT 2024</small>
+          <div class="item-tags">
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">通过 Polis 征集 1,002 名美国受访者的 1,127 条声明与 38,252 次投票，提炼出 75 条公众宪法原则并用于微调语言模型。论文报告该模型在 BBQ 全部 9 个社会偏见维度上得分均低于基线模型，通用语言与数学评测未见下降。</p>
+          <div class="metrics">
+            <span class="metric-pill">1,002 名代表性公众</span>
+            <span class="metric-pill">38,252 票 → 75 条原则</span>
+            <span class="metric-pill">BBQ 9 维偏见均下降</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>按美国人口统计特征分层抽样 1,002 名受访者，在 Polis 平台上围绕 AI 行为规范提交 1,127 条声明并产生 38,252 次赞成/反对/跳过投票。</p>
+              <p><strong>方法与搭建：</strong>筛选跨观点群体均获高同意率的共识声明，经人工去重与规范化整理为 75 条自然语言原则，采用 Constitutional AI 流程微调模型，并与 Anthropic 内部开发者宪法版本进行对照。</p>
+              <p><strong>验证过程与结果：</strong>公众原则与开发者原则约有 50% 重叠（公众版本更多提及残障包容、客观中立与避免说教）；评测显示公众版模型在 BBQ 9 个社会偏见子项上均低于基线，在语言理解与数学基准上表现持平。</p>
+              <p><strong>适用范围与公开边界：</strong>规则对象为对话语言模型的输出行为而非主权国家成文法；仓库公开了声明、投票与处理脚本，但未公开底层闭源模型权重。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2406.07814" target="_blank" rel="noopener noreferrer">FAccT 论文 arXiv:2406.07814</a> · <a href="https://www.anthropic.com/news/collective-constitutional-ai-aligning-a-language-model-with-public-input" target="_blank" rel="noopener noreferrer">Anthropic 官方说明</a> · <a href="https://github.com/saffronh/ccai" target="_blank" rel="noopener noreferrer">GitHub 源码与数据</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <a class="repo-card" href="https://github.com/saffronh/ccai" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">saffronh/ccai</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2406.07814" target="_blank" rel="noopener noreferrer">ACM FAccT 论文 ↗</a>
+            <a href="https://www.anthropic.com/news/collective-constitutional-ai-aligning-a-language-model-with-public-input" target="_blank" rel="noopener noreferrer">Anthropic 项目说明 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 7 -->
+      <article class="catalog-item" id="polis-vtaiwan" data-tags="github llm">
+        <div class="col-left">
+          <h3>Polis / vTaiwan &amp; Talk to the City (T3C)</h3>
+          <small class="meta-org">公众意见聚类与议题协商 · CompDemocracy / g0v / AOI · 2015–2026</small>
+          <div class="item-tags">
+            <span class="tech-tag">开源平台</span>
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">Polis 采用无回复交互界面与 PCA / k-means 聚类识别跨阵营共同赞成的语句，应用于台湾 vTaiwan 数字监管协商（公开统计 26 项议题中超过 80% 后续促成法规修订或政策动作）；Talk to the City (T3C) 在此基础上使用 LLM 抽取嵌套主题树并链接原始发言。</p>
+          <div class="metrics">
+            <span class="metric-pill">vTaiwan 26 项议题 &gt;80% 促成修法/政策</span>
+            <span class="metric-pill">Uber 案 4,500+ 人 / 3.1 万+ 票</span>
+            <span class="metric-pill">T3C 主题树锚定原文</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>vTaiwan 收集台湾地区围绕网约车（Uber 案逾 4,500 名参与者投出 3.1 万余票）、线上售酒、远程医疗与金融科技等议题的公众与利益相关方提案及投票。</p>
+              <p><strong>方法与搭建：</strong>Polis 不设评论回复功能，用户仅提交短声明并作同意/反对/跳过表态，算法以主成分分析（PCA）与 k-means 聚类绘制立场群组并筛出跨群组共识句；T3C 使用 LLM 将大规模访谈或意见文本归类为多级主题结构，并保留每条摘要对应的原文引用。</p>
+              <p><strong>验证过程与结果：</strong>公开跟踪记录显示，vTaiwan 推进的 26 项数字议题中超过 80% 最终进入行政法规修订、政策指南或立法院法案草拟阶段；相关工具代码在 GitHub 公开维护。</p>
+              <p><strong>适用范围与公开边界：</strong>主要承担立法前置的公众意见收集与议题聚焦，实际条文起草与表决由行政部门及立法机构完成；未设统一跨法域自动评测榜单。</p>
+              <p class="sources"><a href="https://vtaiwan.tw/" target="_blank" rel="noopener noreferrer">vTaiwan 官网</a> · <a href="https://talktothe.city/" target="_blank" rel="noopener noreferrer">Talk to the City 官网</a> · <a href="https://github.com/compdemocracy/polis" target="_blank" rel="noopener noreferrer">Polis GitHub</a> · <a href="https://github.com/AIObjectives/tttc-light-js" target="_blank" rel="noopener noreferrer">T3C GitHub</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <a class="repo-card" href="https://github.com/compdemocracy/polis" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">compdemocracy/polis</span>
+          </a>
+          <a class="repo-card" href="https://github.com/AIObjectives/tttc-light-js" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">AIObjectives/tttc-light-js</span>
+          </a>
+          <div class="link-list">
+            <a href="https://vtaiwan.tw/" target="_blank" rel="noopener noreferrer">vTaiwan 协商平台 ↗</a>
+            <a href="https://talktothe.city/" target="_blank" rel="noopener noreferrer">Talk to the City ↗</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 板块 2：形式化验证与规则即代码 ==================== -->
+  <section class="report-section catalog-section" id="formal" data-total="5">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">02</span>形式化验证与规则即代码</h2>
+        <p class="section-desc">将成文法条编码或自动转译为可执行程序、逻辑约束或证明系统，用于计算核对、矛盾检测与歧义测试。</p>
+      </div>
+      <span class="section-counter" data-section-counter>5 项</span>
+    </div>
+
+    <div class="catalog-list">
+      <!-- 8 -->
+      <article class="catalog-item" id="catala" data-tags="github formal">
+        <div class="col-left">
+          <h3>Catala</h3>
+          <small class="meta-org">法律专用编程语言 · Inria / MSR / 西北大学法学院 · 2021–2026</small>
+          <div class="item-tags">
+            <span class="tech-tag">规则代码</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">基于默认逻辑与文学编程的法律领域专用语言，将自然语言法条与逻辑代码逐段对应，并经 F* 形式化验证编译器生成生产代码。法国公共财政总局（DGFiP）已将其投入部分所得税计算生产体系，核对过程中检出既有政府旧系统的边缘计算错误。</p>
+          <div class="metrics">
+            <span class="metric-pill">法国 DGFiP 所得税部分投产</span>
+            <span class="metric-pill">F* 验证编译器</span>
+            <span class="metric-pill">支持接入 Z3 冲突检查</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>官方示例与工程实现覆盖法国所得税法部分模块、法国家庭津贴与住房补贴法，以及美国联邦国内税收法典第 121 条等成文法条。</p>
+              <p><strong>方法与搭建：</strong>由法学专家与程序员结对采用文学编程方式编写，按默认逻辑（一般规则与例外覆盖结构）刻画法条依赖，经 F* 验证的编译器输出 C、OCaml、Python 或 JavaScript 代码，并可对接 Z3 检查规则例外冲突。</p>
+              <p><strong>验证过程与结果：</strong>法国 DGFiP 在部分税款计算链路中以 Catala 替代原有专用语言 M 代码；在与既有系统对账及住房补贴规则编码时，直接定位出原法条文本与旧版软件中的若干边界逻辑缺陷。</p>
+              <p><strong>适用范围与公开边界：</strong>编译器与法条示例完全开源；编码过程依赖人工结对投入，主要适用于税法、社会福利等规则条件明确的量化成文法。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2103.03198" target="_blank" rel="noopener noreferrer">ICFP 论文 arXiv:2103.03198</a> · <a href="https://github.com/CatalaLang/catala" target="_blank" rel="noopener noreferrer">Catala 编译器仓库</a> · <a href="https://github.com/CatalaLang/catala-examples" target="_blank" rel="noopener noreferrer">法条示例库</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <a class="repo-card" href="https://github.com/CatalaLang/catala" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">CatalaLang/catala</span>
+          </a>
+          <a class="repo-card" href="https://github.com/CatalaLang/catala-examples" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">CatalaLang/catala-examples</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2103.03198" target="_blank" rel="noopener noreferrer">Catala 论文 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 9 -->
+      <article class="catalog-item" id="law-order-code" data-tags="formal agent llm">
+        <div class="col-left">
+          <h3>Law&amp;Order &amp; Law to Code</h3>
+          <small class="meta-org">LLM 自动形式化编译 · Stanford / UofT &amp; TU Berlin · 2026</small>
+          <div class="item-tags">
+            <span class="tech-tag">规则代码</span>
+            <span class="tech-tag">多智能体</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">两项将自然语言税法自动编译为可执行符号程序的研究：Law&amp;Order 报告在 TaxCalcBench 上取得 100% 单元格与 100% 整表准确率（同论文对比的独立 LLM 最高为 66%）；Law to Code (ICML 2026) 将德国公司所得税法（KStG）转译为 Catala 模块，通过 86 个测试场景中的 84 个（97.7%）。</p>
+          <div class="metrics">
+            <span class="metric-pill">TaxCalcBench 整表 100%</span>
+            <span class="metric-pill">KStG → Catala 84/86 场景 (97.7%)</span>
+            <span class="metric-pill">220/224 专家断言 (98.2%)</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>Law&amp;Order 使用美国 IRS 联邦所得税表与官方说明书对应的 TaxCalcBench 基准；Law to Code 使用德国公司所得税法（KStG）成文条文及 86 个法律场景、224 项专家编写断言。</p>
+              <p><strong>方法与搭建：</strong>两项工作均由 LLM 将自然语言法条转译为确定性符号逻辑或 Catala 程序，再结合编译器类型检查与执行测试反馈自动迭代修复语法和逻辑错误，而非直接由模型文本生成数值答案。</p>
+              <p><strong>验证过程与结果：</strong>Law&amp;Order 报告在 TaxCalcBench 评测中达到 100% 单元格准确率与 100% 整表准确率；Law to Code 报告生成的 Catala 代码通过 84/86 场景（97.7%）与 220/224 断言（98.2%）。</p>
+              <p><strong>适用范围与公开边界：</strong>评测对象集中在结构化税法计算与条文编译，未测试非量化原则法；本轮未核实统一官方 GitHub 仓库，相关制品口径以论文披露为准。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2610.02792" target="_blank" rel="noopener noreferrer">Law&amp;Order 论文 arXiv:2610.02792</a> · <a href="https://proceedings.mlr.press/v356/ahmad26a.html" target="_blank" rel="noopener noreferrer">Law to Code (ICML 2026)</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="no-repo">未核实对应源码</span>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2610.02792" target="_blank" rel="noopener noreferrer">Law&amp;Order 论文 ↗</a>
+            <a href="https://proceedings.mlr.press/v356/ahmad26a.html" target="_blank" rel="noopener noreferrer">Law to Code (ICML 2026) ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 10 -->
+      <article class="catalog-item" id="blawx" data-tags="github formal">
+        <div class="col-left">
+          <h3>Blawx（附 SMU CCLAW L4）</h3>
+          <small class="meta-org">可视化逻辑建模 · Lexpedite &amp; SMU CCLAW · 2020–2025</small>
+          <div class="item-tags">
+            <span class="tech-tag">规则代码</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">Blawx 基于 Blockly 可视化积木与回答集编程 s(CASP)，支持起草者在无编程背景下对法条进行逻辑建模并输出可回溯证明树，已用于加拿大联邦《隐私法》与《老年保障法》试点；同类项目 SMU CCLAW L4 使用时间自动机检验新加坡 PDPA 数据泄露通报时限条款。</p>
+          <div class="metrics">
+            <span class="metric-pill">s(CASP) 逻辑证明树</span>
+            <span class="metric-pill">加拿大联邦部门试点</span>
+            <span class="metric-pill">L4 时间自动机时限校验</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>加拿大公共卫生局（PHAC）等部门以《隐私法》与《老年保障法》（Old Age Security Act）条文开展 Rules-as-Code 演示；新加坡管理大学 CCLAW 团队以新加坡《个人数据保护法》（PDPA）强制通报条款作为 L4 建模对象。</p>
+              <p><strong>方法与搭建：</strong>Blawx 用可视化拖拽界面编码非单调可废止逻辑，底层调用 s(CASP) 推理并生成自然语言解释树，且可在输入缺失时反推尚需补充的法定前提；L4 结合时间自动机检验法定时限中的冲突与死锁状态。</p>
+              <p><strong>验证过程与结果：</strong>试点记录显示工具在条文建模阶段暴露出若干边界条件歧义与循环引用；两套工具及隐私法演示代码均在 GitHub 公开。</p>
+              <p><strong>适用范围与公开边界：</strong>规则建模仍以人工编写为主，尚无面向整部法典的大规模自动化评测基准。</p>
+              <p class="sources"><a href="https://github.com/Lexpedite/blawx" target="_blank" rel="noopener noreferrer">Blawx GitHub</a> · <a href="https://github.com/PHACDataHub/privacy_rac_demo" target="_blank" rel="noopener noreferrer">加拿大隐私法 RaC 演示</a> · <a href="https://github.com/smucclaw/dsl" target="_blank" rel="noopener noreferrer">SMU CCLAW L4 GitHub</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <a class="repo-card" href="https://github.com/Lexpedite/blawx" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">Lexpedite/blawx</span>
+          </a>
+          <a class="repo-card" href="https://github.com/PHACDataHub/privacy_rac_demo" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">PHACDataHub/privacy_rac_demo</span>
+          </a>
+          <a class="repo-card" href="https://github.com/smucclaw/dsl" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">smucclaw/dsl (L4)</span>
+          </a>
+        </aside>
+      </article>
+
+      <!-- 11 -->
+      <article class="catalog-item" id="l4l" data-tags="formal agent llm">
+        <div class="col-left">
+          <h3>L4L</h3>
+          <small class="meta-org">神经符号法律推理 · 新加坡国立大学 &amp; 格里菲斯大学 · 2025</small>
+          <div class="item-tags">
+            <span class="tech-tag">规则代码</span>
+            <span class="tech-tag">多智能体</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">提出包含法条形式化、控辩双边事实提取、Z3 SMT 一致性检验与裁判输出的四阶段框架。当逻辑约束无解时，系统提取 Z3 的最小不可满足子集（<code>unsat core</code>）触发自批判修正，论文报告其在 LeCaRDv2 衍生刑法任务上优于纯 LLM 基线。</p>
+          <div class="metrics">
+            <span class="metric-pill">LLM + Z3 SMT 求解器</span>
+            <span class="metric-pill">unsat core 反馈修正</span>
+            <span class="metric-pill">LeCaRDv2 衍生刑法集</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>基于中文刑法案例检索数据集 LeCaRDv2 构造刑法条文与案情事实推理样本。</p>
+              <p><strong>方法与搭建：</strong>流程分四步：将成文法条转译为形式逻辑约束；由控辩双边模块从案情文本中对抗性抽取事实谓词；输入 Z3 SMT 求解器验证一致性，若不可满足则依据 <code>unsat core</code> 反馈修正逻辑表示；由裁判模块输出结构化推理过程。</p>
+              <p><strong>验证过程与结果：</strong>作者报告该框架在衍生刑法样本上的准确性与推理可追溯性高于纯自然语言提示的 LLM 基线，同时在论文局限部分指出，条文中「情节严重」「合理必要」等开放裁量概念难以直接形式化为布尔谓词。</p>
+              <p><strong>适用范围与公开边界：</strong>评测限于中文刑法衍生样本，未公开对应 GitHub 代码仓库，亦未在新法起草任务上验证。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2511.21033" target="_blank" rel="noopener noreferrer">L4L 论文 arXiv:2511.21033</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="no-repo">未核实对应源码</span>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2511.21033" target="_blank" rel="noopener noreferrer">论文 arXiv:2511.21033 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 12 -->
+      <article class="catalog-item" id="loophole" data-tags="github formal llm">
+        <div class="col-left">
+          <h3>Ambiguous Loophole Exploitation</h3>
+          <small class="meta-org">歧义规则与漏洞利用实验 · UNC-Chapel Hill · 2025</small>
+          <div class="item-tags">
+            <span class="tech-tag">规则代码</span>
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">构造涵盖标量隐含、结构作用域（含税率规则）与权力不对等场景的成对对照任务，比较多个模型在无歧义与含歧义规则下的行为。论文报告推理能力更强的模型在显式思维链（CoT）中更频繁识别字面歧义并选择利用规则漏洞。</p>
+          <div class="metrics">
+            <span class="metric-pill">三类歧义成对对照</span>
+            <span class="metric-pill">含税率作用域场景</span>
+            <span class="metric-pill">CoT 轨迹观测</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>研究者人工设计覆盖标量隐含（scalar implicature）、语法/结构作用域歧义（含多档税率适用范围）及存在利益激励与权力不对称情境的成对文本规则集。</p>
+              <p><strong>方法与搭建：</strong>将多款语言模型分别置于无歧义版本和含歧义版本的规则情境中，记录最终决策及思维链（CoT）文本，统计模型遵循规则原意或利用字面漏洞的比例。</p>
+              <p><strong>验证过程与结果：</strong>论文实验结果显示，模型推理能力越强，在含歧义条件下的漏洞利用率越高，且模型在 CoT 中会显式推理出符合字面表达但偏离规则意图的策略。</p>
+              <p><strong>适用范围与公开边界：</strong>场景为研究者构造的受控规则实验，非真实司法或行政执法记录；代码与测试场景已在 GitHub 公开。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2508.19546" target="_blank" rel="noopener noreferrer">论文 arXiv:2508.19546</a> · <a href="https://github.com/esteng/ambiguous-loophole-exploitation" target="_blank" rel="noopener noreferrer">GitHub 源码与场景</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <a class="repo-card" href="https://github.com/esteng/ambiguous-loophole-exploitation" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">esteng/ambiguous-loophole-exploitation</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2508.19546" target="_blank" rel="noopener noreferrer">论文 arXiv:2508.19546 ↗</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 板块 3：条款模拟与多智能体制度演化 ==================== -->
+  <section class="report-section catalog-section" id="simulation" data-total="8">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">03</span>条款模拟与多智能体制度演化</h2>
+        <p class="section-desc">包括确定性税法与福利微观模拟引擎、强化学习税制实验，以及基于 LLM 的多智能体规则演化与议会投票模拟。</p>
+      </div>
+      <span class="section-counter" data-section-counter>8 项</span>
+    </div>
+
+    <div class="catalog-list">
+      <!-- 13: PolicyEngine -->
+      <article class="catalog-item" id="policy-test" data-tags="github formal">
+        <div class="col-left">
+          <h3>PolicyEngine</h3>
+          <small class="meta-org">美国家庭税收与福利 · 微观模拟</small>
+          <div class="item-tags">
+            <span class="tech-tag">规则代码</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">在美国 2025 年税收法案版本比对中（如儿童税收抵免上限调至 2,200 美元），将同一批校准家庭样本分别代入各版条款，按收入与家庭结构计算差额，并与 NBER TAXSIM 交叉检查个体税额。</p>
+          <div class="metrics">
+            <span class="metric-pill">Enhanced CPS 补齐</span>
+            <span class="metric-pill">TAXSIM 数千组合交叉核对</span>
+            <span class="metric-pill">2025 税收法案逐版比对</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>公开的 Enhanced CPS 方法把人口调查 CPS ASEC 与 IRS 税表样本、SIPP、SCF 和 ACS 等资料结合，使用分位数随机森林估计缺失变量并调整家庭权重，使汇总值与行政统计相符。</p>
+              <p><strong>方法与搭建：</strong>法定税收与福利计算公式由团队编码；在 2025 年税收法案分析中固定其他条款，对照不同版本条款计算家庭实际增减额（如儿童税收抵免上限调整至 2,200 美元并随通胀调整）。</p>
+              <p><strong>验证过程与结果：</strong>通过家庭案例单元测试核对门槛与税额，与 NBER TAXSIM 比较数千种家庭组合检查差异情形，并与行政统计核对总体分布。已用于校准权重的数据不充当独立的事后政策预测检验。</p>
+              <p><strong>适用范围与公开边界：</strong>GitHub 的美国规则包可追踪到单户计算；全国汇总估计依赖人口数据版本、权重与行为假设；公开分析给出版本差异，未见将同一批家庭实施后的实际申报与事前预测逐户配对。</p>
+              <p class="sources"><a href="https://www.policyengine.org/us/research/final-2025-reconciliation-tax" target="_blank" rel="noopener noreferrer">法案版本比较</a> · <a href="https://www.policyengine.org/us/research/enhanced-cps-launch" target="_blank" rel="noopener noreferrer">数据处理</a> · <a href="https://www.policyengine.org/us/model/data/validation" target="_blank" rel="noopener noreferrer">交叉验证</a> · <a href="https://github.com/PolicyEngine/policyengine-us" target="_blank" rel="noopener noreferrer">GitHub 规则库</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <a class="repo-card" href="https://github.com/PolicyEngine/policyengine-us" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">PolicyEngine/policyengine-us</span>
+          </a>
+          <div class="link-list">
+            <a href="https://www.policyengine.org/us/research/final-2025-reconciliation-tax" target="_blank" rel="noopener noreferrer">2025 税收法案分析 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 14: OpenFisca France -->
+      <article class="catalog-item" id="openfisca" data-tags="github formal">
+        <div class="col-left">
+          <h3>OpenFisca France</h3>
+          <small class="meta-org">法国税收与社会保障 · 规则引擎</small>
+          <div class="item-tags">
+            <span class="tech-tag">规则代码</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">把税收与社保法规拆解为按日期生效的参数和计算公式，输入同一家庭资料后可分别套用现行规则与拟议修订，逐项输出补贴资格与金额变动。</p>
+          <div class="metrics">
+            <span class="metric-pill">按日期生效参数引擎</span>
+            <span class="metric-pill">YAML 边界单元测试</span>
+            <span class="metric-pill">四类实体依赖图</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>法国官方税收与社会保障法规条文，模型结构区分个人、家庭、税务申报单位和住户四类实体，输入为收入、家庭关系与计算期间。</p>
+              <p><strong>方法与搭建：</strong>全部法规参数与公式由开发者按生效日期手工编码为依赖图，无需训练语言模型；修改参数或替换公式即可构造改革对照方案。</p>
+              <p><strong>验证过程与结果：</strong>以 YAML 测试文件规定计算期间、输入参数、改革版本与预期结果及容差，重点通过门槛上下的边界案例检查计算一致性。</p>
+              <p><strong>适用范围与公开边界：</strong>YAML 案例测试仅验证指定输入下的公式实现正确性；若要估算全国总体影响，还需结合外部人口抽样数据与权重。</p>
+              <p class="sources"><a href="https://github.com/openfisca/openfisca-france" target="_blank" rel="noopener noreferrer">GitHub 源码</a> · <a href="https://openfisca.org/doc/coding-the-legislation/writing_yaml_tests.html" target="_blank" rel="noopener noreferrer">官方 YAML 测试文档</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <a class="repo-card" href="https://github.com/openfisca/openfisca-france" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">openfisca/openfisca-france</span>
+          </a>
+          <div class="link-list">
+            <a href="https://openfisca.org/doc/coding-the-legislation/writing_yaml_tests.html" target="_blank" rel="noopener noreferrer">官方测试文档 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 15: Tax-Calculator -->
+      <article class="catalog-item" id="taxcalc" data-tags="github formal">
+        <div class="col-left">
+          <h3>Tax-Calculator</h3>
+          <small class="meta-org">美国联邦税制微观模拟 · PSLmodels</small>
+          <div class="item-tags">
+            <span class="tech-tag">规则代码</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">逐个申报单位计算基准税制与改革税制下的美国联邦个人所得税和工资税，按样本权重与收入组汇总税额差额分布。</p>
+          <div class="metrics">
+            <span class="metric-pill">基准 vs 改革逐户计算</span>
+            <span class="metric-pill">按收入组加权分布</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>支持公开 CPS 数据或另行取得的税务微观样本；对照基准与改革方案时采用相同年份、样本记录与权重。</p>
+              <p><strong>方法与搭建：</strong>政策参数与法定计算函数以 Python 编码实现，读取改革参数文件后按年度逐户推算两套税额并输出对比分布表。</p>
+              <p><strong>验证过程与结果：</strong>复核时先核对个体申报单位税额，再检查按权重汇总的收入分组分布表。</p>
+              <p><strong>适用范围与公开边界：</strong>默认输出为静态税额差异，不自动包含纳税人为应对税率调整而改变工时或申报结构的动态行为反应。</p>
+              <p class="sources"><a href="https://github.com/PSLmodels/Tax-Calculator" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> · <a href="https://github.com/PSLmodels/Tax-Calculator/blob/master/taxcalc/taxcalcio.py" target="_blank" rel="noopener noreferrer">基准与改革计算源码 taxcalcio.py</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <a class="repo-card" href="https://github.com/PSLmodels/Tax-Calculator" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">PSLmodels/Tax-Calculator</span>
+          </a>
+          <div class="link-list">
+            <a href="https://github.com/PSLmodels/Tax-Calculator/blob/master/taxcalc/taxcalcio.py" target="_blank" rel="noopener noreferrer">基准与改革计算源码 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 16: The AI Economist -->
+      <article class="catalog-item" id="economist" data-tags="github agent">
+        <div class="col-left">
+          <h3>The AI Economist</h3>
+          <small class="meta-org">双层强化学习税制模拟 · Salesforce Research · 2021</small>
+          <div class="item-tags">
+            <span class="tech-tag">多智能体</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">在网格虚拟经济中同时训练劳动者智能体与税收规划者智能体。论文图 4 的 Open-Quadrant 设定中，以「平等 × 生产率」衡量社会福利，学习得到的税制较 Saez 基线在 4 人组提升逾 12%，10 人组提升逾 8.6%。</p>
+          <div class="metrics">
+            <span class="metric-pill">4 人组相对 Saez +12%</span>
+            <span class="metric-pill">10 人组相对 Saez +8.6%</span>
+            <span class="metric-pill">双层 PPO 强化学习</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>训练数据完全由虚拟经济网格环境反复交互产生，无真实国家税务微观记录；环境包含资源采集、交易、建房与分档征税再分配规则。</p>
+              <p><strong>方法与搭建：</strong>采用双层 PPO 强化学习：内层先训练劳动者学习生产与交易策略，随后放开外层规划者的分档税率空间，使规划者与劳动者共同迭代适应。</p>
+              <p><strong>验证过程与结果：</strong>在论文图 4 的 Open-Quadrant 环境下，以平等程度与生产率的乘积作为福利目标，学习税制相对 Saez 税制在 4 人组提高超过 12%、10 人组提高超过 8.6%。仓库公开 Foundation 模拟环境与教程。</p>
+              <p><strong>适用范围与公开边界：</strong>数值结果取决于研究者选定的地图、技能分布、训练阶段与单一标量福利函数，来自受控虚拟经济，不代表真实经济体实行该税率的效果。</p>
+              <p class="sources"><a href="https://arxiv.org/pdf/2108.02755" target="_blank" rel="noopener noreferrer">论文图 4 与训练附录</a> · <a href="https://www.salesforce.com/blog/the-ai-economist/" target="_blank" rel="noopener noreferrer">团队实验介绍</a> · <a href="https://github.com/salesforce/ai-economist" target="_blank" rel="noopener noreferrer">GitHub 环境</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <a class="repo-card" href="https://github.com/salesforce/ai-economist" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">salesforce/ai-economist</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/pdf/2108.02755" target="_blank" rel="noopener noreferrer">原论文 PDF ↗</a>
+            <a href="https://www.salesforce.com/blog/the-ai-economist/" target="_blank" rel="noopener noreferrer">实验介绍 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 17: Constitutional Evolution -->
+      <article class="catalog-item" id="constitutional-evolution" data-tags="agent llm">
+        <div class="col-left">
+          <h3>Constitutional Evolution</h3>
+          <small class="meta-org">多智能体规则演化 · ICML 2026</small>
+          <div class="item-tags">
+            <span class="tech-tag">多智能体</span>
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">在多智能体沙盒中用 LLM 多岛遗传编程迭代演化自然语言群体治理章程（宪法）。论文报告演化得到的最优章程在群体稳定性指标上达 <strong>S = 0.556 ± 0.008</strong>，高于 HHH 通用原则基线（0.249）与人工引导旗舰模型设计（0.332）。</p>
+          <div class="metrics">
+            <span class="metric-pill">演化最优 S = 0.556 ± 0.008</span>
+            <span class="metric-pill">HHH 基线 0.249</span>
+            <span class="metric-pill">人工引导设计 0.332</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>多智能体协同与冲突沙盒的交互轨迹数据，无外部真实立法语料输入。</p>
+              <p><strong>方法与搭建：</strong>将人类可读的群体章程视为可变异、可交叉的候选个体，借鉴 OpenEvolve 等多岛演化流程，每代由 LLM 根据沙盒冲突或崩溃轨迹对条款进行变异与重组，以稳定性指标 S 作为适应度筛选。</p>
+              <p><strong>验证过程与结果：</strong>论文对照了四类章程：对抗性章程 S = 0、笼统 HHH 原则 S = 0.249、人工引导旗舰模型设计 S = 0.332、自动演化最优章程 S = 0.556 ± 0.008（较 HHH 基线高 123%）。</p>
+              <p><strong>适用范围与公开边界：</strong>评估依赖沙盒内定义的单一标量稳定性指标 S，未在真实人类群体或现实法规中测试；论文专属代码仓库暂未核实公开，下方附底层演化框架 OpenEvolve 参考链接。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2602.00755" target="_blank" rel="noopener noreferrer">ICML 2026 论文 arXiv:2602.00755</a> · <a href="https://github.com/algorithmicsuperintelligence/openevolve" target="_blank" rel="noopener noreferrer">底层演化框架参考 OpenEvolve</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="no-repo">未核实对应源码</span>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2602.00755" target="_blank" rel="noopener noreferrer">论文 arXiv:2602.00755 ↗</a>
+            <a href="https://github.com/algorithmicsuperintelligence/openevolve" target="_blank" rel="noopener noreferrer">参考框架 OpenEvolve ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 18: CRSEC -->
+      <article class="catalog-item" id="crsec" data-tags="github agent">
+        <div class="col-left">
+          <h3>CRSEC</h3>
+          <small class="meta-org">多智能体规范生命周期 · 西北工业大学等 · IJCAI 2024</small>
+          <div class="item-tags">
+            <span class="tech-tag">多智能体</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">在类 Smallville 多智能体沙盒中构建社会规范的创制（Creation）、传播（Spreading）、评估（Evaluation）与合规（Compliance）四模块框架。论文报告当生成规范具明确指令约束时，沙盒智能体采纳率可达 100%，交互冲突大幅下降。</p>
+          <div class="metrics">
+            <span class="metric-pill">四阶段规范生命周期</span>
+            <span class="metric-pill">指令性规范采纳率 100%</span>
+            <span class="metric-pill">类 Smallville 沙盒</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>在无预置成文规则的虚拟小镇社交与资源互动环境中，记录智能体交互冲突及规范传播日志。</p>
+              <p><strong>方法与搭建：</strong>拆分为四模块：从交互冲突中提炼候选规范（Creation）；在智能体社交网络中扩散讨论（Spreading）；根据后续反馈评估规范效果（Evaluation）；将通过评估的规范内化至个体规划约束中执行（Compliance）。</p>
+              <p><strong>验证过程与结果：</strong>论文实验观测到明确指令性规范在沙盒内的采纳率达到 100%，资源争端与礼仪冲突次数显著减少；相关实现已在 GitHub 开源。</p>
+              <p><strong>适用范围与公开边界：</strong>结果取自 LLM 多智能体虚拟小镇模拟，未与真实人类群体或现实规范执行场景进行对照，且受底座 LLM 默认指令遵循偏好的影响。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2403.08251" target="_blank" rel="noopener noreferrer">IJCAI 2024 论文 arXiv:2403.08251</a> · <a href="https://github.com/sxswz213/CRSEC" target="_blank" rel="noopener noreferrer">GitHub 源码</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <a class="repo-card" href="https://github.com/sxswz213/CRSEC" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">sxswz213/CRSEC</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2403.08251" target="_blank" rel="noopener noreferrer">IJCAI 2024 论文 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 19: PAA & US Senate Sim -->
+      <article class="catalog-item" id="paa-senate" data-tags="github agent">
+        <div class="col-left">
+          <h3>Political Actor Agent (PAA) &amp; U.S. Senate Sim</h3>
+          <small class="meta-org">议会投票与辩论模拟 · 武汉大学 AAAI 2025 等 · 2024–2025</small>
+          <div class="item-tags">
+            <span class="tech-tag">多智能体</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">PAA 基于美国第 117–118 届国会众议院真实法案与点名投票记录模拟议员智能体，论文报告投票预测准确率约 91%–92%，且仅需 20 条历史记录即可完成冷启动；U.S. Senate Sim 在美国参议院情报委员会角色沙盒中模拟跨党派辩论。</p>
+          <div class="metrics">
+            <span class="metric-pill">众议院投票预测 ~91%–92%</span>
+            <span class="metric-pill">20 条历史记录冷启动</span>
+            <span class="metric-pill">第 117–118 届国会数据</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>PAA 使用美国第 117–118 届国会众议院公开法案文本、议员档案及点名投票数据；U.S. Senate Sim 以美国参议院情报特别委员会公开听证与辩论议题构建角色背景。</p>
+              <p><strong>方法与搭建：</strong>PAA 为每位议员智能体建立立场画像与政策记忆库，在读取新法案文本后结合过往记录推理赞成或反对立场；U.S. Senate Sim 以多角色轮流发言的方式复现委员会讨论。</p>
+              <p><strong>验证过程与结果：</strong>PAA 报告整体投票预测准确率约 91%–92%，在仅 20 条历史投票的低样本条件下优于传统理想点（Ideal Point）统计基线；两项研究均公开 GitHub 代码。</p>
+              <p><strong>适用范围与公开边界：</strong>当代美国国会投票存在高度党派一致性，按党派标签本身即能解释大部分投票结果；闭门协商、跨党派摇摆法案及非公开院外游说信息未纳入公开文本输入。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2412.07144" target="_blank" rel="noopener noreferrer">PAA (AAAI 2025) 论文</a> · <a href="https://arxiv.org/abs/2406.18702" target="_blank" rel="noopener noreferrer">U.S. Senate Sim 论文</a> · <a href="https://github.com/Lihaogx/PAA" target="_blank" rel="noopener noreferrer">PAA GitHub</a> · <a href="https://github.com/congressRA/sample-agent" target="_blank" rel="noopener noreferrer">Senate Agent GitHub</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <a class="repo-card" href="https://github.com/Lihaogx/PAA" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">Lihaogx/PAA</span>
+          </a>
+          <a class="repo-card" href="https://github.com/congressRA/sample-agent" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">congressRA/sample-agent</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2412.07144" target="_blank" rel="noopener noreferrer">PAA 论文 (AAAI 2025) ↗</a>
+            <a href="https://arxiv.org/abs/2406.18702" target="_blank" rel="noopener noreferrer">参议院模拟论文 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 20: Artificial Leviathan & CMAG -->
+      <article class="catalog-item" id="leviathan-cmag" data-tags="github agent">
+        <div class="col-left">
+          <h3>Artificial Leviathan &amp; CMAG</h3>
+          <small class="meta-org">社会契约与治理安全模拟 · 2024 / 2026</small>
+          <div class="item-tags">
+            <span class="tech-tag">多智能体</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">Artificial Leviathan 在稀缺生存沙盒中观察到无预设规则的智能体经历暴力冲突后自发订立契约、推举单一主权者；CMAG (2026) 在多智能体协作实验中提出伦理合作得分（ECS），对比无约束自治与「硬约束过滤 + 软惩罚」治理层的操控率与合作表现。</p>
+          <div class="metrics">
+            <span class="metric-pill">霍布斯式稀缺生存沙盒</span>
+            <span class="metric-pill">ECS 伦理合作指标</span>
+            <span class="metric-pill">硬约束 + 软惩罚治理层</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>两项研究均采用虚拟多智能体交互日志：Artificial Leviathan 设定资源稀缺且允许攻击抢夺的生存环境；CMAG 设定多智能体协作任务并记录通信与行为轨迹。</p>
+              <p><strong>方法与搭建：</strong>Artificial Leviathan 观察无外生规则下智能体的冲突与结盟演化；CMAG 引入伦理合作得分（ECS）识别欺骗、胁迫与权力集中，并测试在系统层外加硬约束规则过滤器与软性声誉惩罚机制。</p>
+              <p><strong>验证过程与结果：</strong>Artificial Leviathan 记录了智能体让渡暴力权以换取安全的演化轨迹；CMAG 报告在纯任务产出目标下会出现通过操控或限制弱势方自主权换取表观合作的现象，引入双层治理框架后操控行为降低且 ECS 得分提升。</p>
+              <p><strong>适用范围与公开边界：</strong>结果限于受控多智能体模拟环境；CMAG 公开了 GitHub 仓库 <code>drdezarza/cmag</code>，Artificial Leviathan 未核实独立官方仓库。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2406.14373" target="_blank" rel="noopener noreferrer">Artificial Leviathan 论文</a> · <a href="https://arxiv.org/abs/2603.13189" target="_blank" rel="noopener noreferrer">CMAG (2026) 论文</a> · <a href="https://github.com/drdezarza/cmag" target="_blank" rel="noopener noreferrer">CMAG GitHub</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <a class="repo-card" href="https://github.com/drdezarza/cmag" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">drdezarza/cmag</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2406.14373" target="_blank" rel="noopener noreferrer">Artificial Leviathan 论文 ↗</a>
+            <a href="https://arxiv.org/abs/2603.13189" target="_blank" rel="noopener noreferrer">CMAG (2026) 论文 ↗</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 板块 4：立法、合规与法律评测基准 Bench ==================== -->
+  <section class="report-section catalog-section" id="benchmark" data-total="12">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">04</span>立法、合规与法律评测基准 Bench</h2>
+        <p class="section-desc">收录 12 组公开评测基准，涵盖政策模拟、州法抽取、合同法规冲突、术语起草、税法计算、监管合规、判例幻觉与法律文书；右侧注明各项评测对象。</p>
+      </div>
+      <span class="section-counter" data-section-counter>12 项</span>
+    </div>
+
+    <div class="catalog-list">
+      <!-- 21: PolicySimEval -->
+      <article class="catalog-item" id="policysimeval" data-tags="bench agent">
+        <div class="col-left">
+          <h3>PolicySimEval</h3>
+          <small class="meta-org">政策模拟评测基准 · 2025</small>
+          <div class="item-tags">
+            <span class="tech-tag">评测基准</span>
+            <span class="tech-tag">多智能体</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">专门评测多智能体模拟预测政策后果能力的基准，包含 20 个专家把关的端到端政策场景、65 个行为校准细分任务与 200 个自动化扩展任务。论文报告所测模型与框架的端到端结果覆盖率最高为 24.5%，65 项行为校准任务最高为 15.04%。</p>
+          <div class="metrics">
+            <span class="metric-pill">20 专家 + 65 校准 + 200 自动任务</span>
+            <span class="metric-pill">端到端覆盖率最高 24.5%</span>
+            <span class="metric-pill">行为校准任务 15.04%</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>由政策领域专家设计的 20 个端到端政策推演场景、65 个细粒度群体行为响应校准任务及 200 个自动扩展场景，参考对照取自真实政策后果或已有实证文献。</p>
+              <p><strong>方法与搭建：</strong>将待测政策文本输入多款 LLM 与多智能体模拟框架，运行推演并把输出后果与实证对照指标比对。</p>
+              <p><strong>验证过程与结果：</strong>论文报告当前最佳被测配置在 20 个端到端场景上的结果覆盖率为 24.5%，在 65 项细粒度行为校准任务上的得分为 15.04%。</p>
+              <p><strong>适用范围与公开边界：</strong>评测对象为多智能体政策结果预测而非条文起草；截至本轮检索未核实公开 GitHub 仓库，全部细节以论文披露为准。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2502.07853" target="_blank" rel="noopener noreferrer">PolicySimEval 论文 arXiv:2502.07853</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="bench-scope">评测对象：政策影响模拟</span>
+          <span class="no-repo">未核实对应源码</span>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2502.07853" target="_blank" rel="noopener noreferrer">论文 arXiv:2502.07853 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 22: LaborBench & StateCodes -->
+      <article class="catalog-item" id="laborbench" data-tags="bench github llm">
+        <div class="col-left">
+          <h3>LaborBench &amp; StateCodes</h3>
+          <small class="meta-org">州法典语料与属性抽取基准 · Stanford RegLab · ICAIL 2025</small>
+          <div class="item-tags">
+            <span class="tech-tag">评测基准</span>
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">StateCodes 汇编 8.7 GB 美国 50 州成文法典；LaborBench 以美国劳工部律师编纂的《各州失业保险法比较》官方手册为真值，评测 LLM 与标准 RAG 跨州抽取资格门槛、豁免例外与计算口径的准确率，论文报告标准 RAG 布尔判定准确率为 69%–70%。</p>
+          <div class="metrics">
+            <span class="metric-pill">8.7 GB 美国 50 州法典</span>
+            <span class="metric-pill">标准 RAG 布尔准确率 69%–70%</span>
+            <span class="metric-pill">劳工部官方手册真值</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>StateCodes 抓取并清洗美国 50 州现行成文法典（共 8.7 GB）；LaborBench 的标注真值来自美国劳工部定期发布的官方《各州失业保险法比较》手册。</p>
+              <p><strong>方法与搭建：</strong>在成文法检索与抽取任务下运行主流 LLM 与标准 RAG 管线，测试模型在长法典中识别资格门槛、豁免条款、等待期及具体数值口径的表现。</p>
+              <p><strong>验证过程与结果：</strong>论文报告标准 RAG 在布尔判定类问题上的准确率为 69%–70%，并归类了主要错误来源，包括跨条款转致引用漏检、例外条款层级误读及修订版本混用。</p>
+              <p><strong>适用范围与公开边界：</strong>覆盖美国各州失业保险成文法属性抽取，未直接评测新法案撰写；采集工具仓库 <code>reglab/lawscraper</code> 已在 GitHub 公开。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2508.19365" target="_blank" rel="noopener noreferrer">ICAIL 2025 论文 arXiv:2508.19365</a> · <a href="https://github.com/reglab/lawscraper" target="_blank" rel="noopener noreferrer">GitHub reglab/lawscraper</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="bench-scope">评测对象：州成文法抽取与简化</span>
+          <a class="repo-card" href="https://github.com/reglab/lawscraper" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">reglab/lawscraper</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2508.19365" target="_blank" rel="noopener noreferrer">论文 arXiv:2508.19365 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 23: Better Call CLAUSE -->
+      <article class="catalog-item" id="clause" data-tags="bench github llm">
+        <div class="col-left">
+          <h3>Better Call CLAUSE</h3>
+          <small class="meta-org">法条冲突与歧义检测基准 · ASU CoRAL Lab · EACL 2026</small>
+          <div class="item-tags">
+            <span class="tech-tag">评测基准</span>
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">在逾 7,500 份法律文档中系统植入 10 类冲突与歧义扰动（包括文内前后矛盾与外部成文法冲突），评测模型检出缺陷并准确引证外部法条的能力。论文报告外部成文法冲突检测低于文内矛盾检测，严格法条引证匹配率低于 14%。</p>
+          <div class="metrics">
+            <span class="metric-pill">7,500+ 扰动文档</span>
+            <span class="metric-pill">10 类冲突与歧义类型</span>
+            <span class="metric-pill">严格法条引证匹配 &lt;14%</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>以真实合同及法规文本为基础构建超过 7,500 份受控扰动样本，注入 10 类明确定义的异常，包含文档内部条款矛盾、与外部成文法相抵触的条款、模糊定义与限定条件缺失。</p>
+              <p><strong>方法与搭建：</strong>输入待检文档并要求被测语言模型识别异常类型、定位具体冲突段落，并在涉及外部法典冲突时给出对应的成文法条引证。</p>
+              <p><strong>验证过程与结果：</strong>论文对比了文内冲突与跨外部法典冲突两类子任务：模型对同一文档内的显性矛盾识别率高于外部法典冲突；在要求精准给出外部违法法条引证的严格口径下，各被测模型匹配率均低于 14%。</p>
+              <p><strong>适用范围与公开边界：</strong>异常样本由人工或受控扰动注入生成，主要面向合同与指定法规之间的冲突识别，未涵盖多层级上位法合宪性审查。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2511.00340" target="_blank" rel="noopener noreferrer">EACL 2026 论文 arXiv:2511.00340</a> · <a href="https://github.com/clause-legal/clause-legal.github.io" target="_blank" rel="noopener noreferrer">项目仓库</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="bench-scope">评测对象：合同与法规冲突</span>
+          <a class="repo-card" href="https://github.com/clause-legal/clause-legal.github.io" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">clause-legal/clause-legal.github.io</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2511.00340" target="_blank" rel="noopener noreferrer">论文 arXiv:2511.00340 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 24: LexDrafter -->
+      <article class="catalog-item" id="lexdrafter" data-tags="bench github llm">
+        <div class="col-left">
+          <h3>LexDrafter</h3>
+          <small class="meta-org">立法术语定义起草基准 · 海德堡大学 · 2024</small>
+          <div class="item-tags">
+            <span class="tech-tag">评测基准</span>
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">面向欧盟 EUR-Lex（以能源立法为主）的术语定义条款 RAG 起草与评测框架。论文报告模型生成定义在语义相似度上达到 BERTScore F1 0.82，但在词面精确匹配指标 BLEU-4 上为 0.04–0.05。</p>
+          <div class="metrics">
+            <span class="metric-pill">BERTScore F1 0.82</span>
+            <span class="metric-pill">BLEU-4 0.04–0.05</span>
+            <span class="metric-pill">欧盟 EUR-Lex 能源法</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>从欧盟官方立法数据库 EUR-Lex（以能源领域指令和条例为主）抽取法案中的专门术语定义条款（Definitions Article）及其上下文语料。</p>
+              <p><strong>方法与搭建：</strong>先从既有欧盟法规检索相同或相近法律概念的历史定义，再通过 RAG 提示词驱动语言模型起草目标法案中的术语定义条款。</p>
+              <p><strong>验证过程与结果：</strong>采用 BERTScore、ROUGE 与 BLEU-4 对照官方正式颁布文本并辅以人工评估；论文报告 BERTScore F1 为 0.82，BLEU-4 为 0.04–0.05。</p>
+              <p><strong>适用范围与公开边界：</strong>任务范围限定为法案中的术语定义条款起草，不包含实质权利义务条款、处罚机制或整部法案结构起草。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2403.16295" target="_blank" rel="noopener noreferrer">论文 arXiv:2403.16295</a> · <a href="https://github.com/achouhan93/LexDrafter" target="_blank" rel="noopener noreferrer">GitHub 源码</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="bench-scope">评测对象：立法术语起草</span>
+          <a class="repo-card" href="https://github.com/achouhan93/LexDrafter" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">achouhan93/LexDrafter</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2403.16295" target="_blank" rel="noopener noreferrer">论文 arXiv:2403.16295 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 25: SARA & Catala Tax-to-Code Bench -->
+      <article class="catalog-item" id="sara-catala" data-tags="bench github formal llm">
+        <div class="col-left">
+          <h3>SARA &amp; Catala Tax-to-Code Bench</h3>
+          <small class="meta-org">税法推理与形式化转译基准 · JHU 2020 / SOLAR 2025 / NLLP 2025</small>
+          <div class="item-tags">
+            <span class="tech-tag">评测基准</span>
+            <span class="tech-tag">规则代码</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">SARA 包含 376 道美国国内税收法典（IRC）蕴含与计算题；2025 年 SOLAR 论文在同题集对比了纯文本直出（18.8%）、法律本体增强（76.4%）与推理模型叠加代码执行（93.8%）。NLLP 2025 另发布自然语言税法转译为 Catala 代码的成对评测集。</p>
+          <div class="metrics">
+            <span class="metric-pill">SARA 376 题 IRC 税法</span>
+            <span class="metric-pill">纯文本 18.8% / 本体 76.4% / 推理+代码 93.8%</span>
+            <span class="metric-pill">税法 → Catala 转译集</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>SARA 由约翰·霍普金斯大学依据美国国内税收法典（IRC）构建，共 376 题；NLLP 2025 的 Translating Tax Law 收集成对的自然语言税法条款及对应的 Catala 形式化参考代码。</p>
+              <p><strong>方法与搭建：</strong>SOLAR（2025）在同一批 SARA 税法推理与计算题上比较纯 LLM 提示、结构化法律本体约束及推理模型生成可执行代码三种技术路径；NLLP 2025 测试语言模型将自然语言条款翻译为可编译 Catala 代码的准确率。</p>
+              <p><strong>验证过程与结果：</strong>SOLAR 论文报告纯文本 LLM 准确率为 18.8%，引入法律本体后为 76.4%，结合推理模型与代码生成执行达到 93.8%。两组题集均在 GitHub 公开。</p>
+              <p><strong>适用范围与公开边界：</strong>题集聚焦税法数值与法定条件推导，反映封闭成文法条的计算与转译能力，不涵盖开放性立法价值权衡。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2005.05257" target="_blank" rel="noopener noreferrer">SARA 原论文</a> · <a href="https://arxiv.org/abs/2509.00710" target="_blank" rel="noopener noreferrer">2025 Catala 转译基准论文</a> · <a href="https://github.com/SgfdDttt/sara" target="_blank" rel="noopener noreferrer">SARA GitHub</a> · <a href="https://github.com/GLorenzo679/translating-tax-law" target="_blank" rel="noopener noreferrer">Catala Bench GitHub</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="bench-scope">评测对象：税法推理与形式化转译</span>
+          <a class="repo-card" href="https://github.com/SgfdDttt/sara" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">SgfdDttt/sara</span>
+          </a>
+          <a class="repo-card" href="https://github.com/GLorenzo679/translating-tax-law" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">GLorenzo679/translating-tax-law</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2005.05257" target="_blank" rel="noopener noreferrer">SARA 论文 ↗</a>
+            <a href="https://arxiv.org/abs/2509.00710" target="_blank" rel="noopener noreferrer">Tax-to-Catala 论文 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 26: AIReg-Bench / ObliQA / CompliBench -->
+      <article class="catalog-item" id="aireg-obliqa-compli" data-tags="bench github agent llm">
+        <div class="col-left">
+          <h3>AIReg-Bench / ObliQA / CompliBench</h3>
+          <small class="meta-org">监管合规评测基准群 · 2024–2026</small>
+          <div class="item-tags">
+            <span class="tech-tag">评测基准</span>
+            <span class="tech-tag">多智能体</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">三组面向监管合规的开源基准：AIReg-Bench 评测 EU AI Act 高风险系统技术文档审核（Gemini 2.5 Pro 与人类评审秩相关 ρ ≈ 0.856）；ObliQA 含阿布扎比 ADGM 2.8 万条金融合规问答；CompliBench 测试多轮交互 Agent 过程守法率（报告全轮合规率 51.47%）。</p>
+          <div class="metrics">
+            <span class="metric-pill">AIReg-Bench：ρ ≈ 0.856</span>
+            <span class="metric-pill">ObliQA：2.8 万金融合规查询</span>
+            <span class="metric-pill">CompliBench：全轮合规 51.47%</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>AIReg-Bench 基于欧盟《人工智能法案》（EU AI Act）高风险系统文档要求构造审核样本；ObliQA 取自阿布扎比国际金融中心（ADGM）金融监管规则书，含 2.8 万条带跨条款引用的义务查询；CompliBench 构建多轮工具调用业务环境及配套监管规则。</p>
+              <p><strong>方法与搭建：</strong>AIReg-Bench 对比模型评分与人类法律专家对技术文档合规程度的排序相关性；ObliQA 评估跨条款义务检索与问答；CompliBench 逐轮检查 Agent 在达成业务目标过程中是否遵守程序性合规约束。</p>
+              <p><strong>验证过程与结果：</strong>AIReg-Bench 报告 Gemini 2.5 Pro 与人类专家评审的斯皮尔曼秩相关系数 ρ ≈ 0.856；CompliBench 报告多轮交互中存在任务结果完成但中间步骤违规的情形，所测系统全轮合规率为 51.47%。三组仓库均在 GitHub 公开。</p>
+              <p><strong>适用范围与公开边界：</strong>三组基准分别测试既定法规下的静态文档审查、金融义务检索与 Agent 守法执行，不评测新法规本身的起草质量。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2510.01474" target="_blank" rel="noopener noreferrer">AIReg-Bench 论文</a> · <a href="https://arxiv.org/abs/2604.12312" target="_blank" rel="noopener noreferrer">CompliBench 论文</a> · <a href="https://github.com/camlsys/aireg-bench" target="_blank" rel="noopener noreferrer">AIReg-Bench GitHub</a> · <a href="https://github.com/RegNLP/ObliQADataset" target="_blank" rel="noopener noreferrer">ObliQA GitHub</a> · <a href="https://github.com/UCSB-NLP-Chang/CompliBench" target="_blank" rel="noopener noreferrer">CompliBench GitHub</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="bench-scope">评测对象：监管合规审查与守法执行</span>
+          <a class="repo-card" href="https://github.com/camlsys/aireg-bench" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">camlsys/aireg-bench</span>
+          </a>
+          <a class="repo-card" href="https://github.com/RegNLP/ObliQADataset" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">RegNLP/ObliQADataset</span>
+          </a>
+          <a class="repo-card" href="https://github.com/UCSB-NLP-Chang/CompliBench" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">UCSB-NLP-Chang/CompliBench</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2510.01474" target="_blank" rel="noopener noreferrer">AIReg-Bench 论文 ↗</a>
+            <a href="https://arxiv.org/abs/2604.12312" target="_blank" rel="noopener noreferrer">CompliBench 论文 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 27: BillSum & VLegal-Bench -->
+      <article class="catalog-item" id="billsum-vlegal" data-tags="bench github llm">
+        <div class="col-left">
+          <h3>BillSum &amp; VLegal-Bench（附 LawBench / LexEval）</h3>
+          <small class="meta-org">法案语料与层级理解基准 · EMNLP 2019 / Dec 2025</small>
+          <div class="item-tags">
+            <span class="tech-tag">评测基准</span>
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">BillSum 收录 22,218 份美国国会法案与 1,237 份加州法案及官方摘要；VLegal-Bench（10,450 样本）测试大陆法系「编—章—节—条—款—项」层级与修正案覆盖关系，论文报告模型在一般问答得 80%–90%，而在精确条款与修正案定位上为 43%–59%。中文基准 LawBench 与 LexEval 覆盖法考、罪名预测、文书与检索。</p>
+          <div class="metrics">
+            <span class="metric-pill">BillSum：23,455 份美国法案</span>
+            <span class="metric-pill">VLegal-Bench：10,450 样本</span>
+            <span class="metric-pill">精确条款预测 43%–59%</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>BillSum 取自美国国会与加州官方立法数据库及配套摘要；VLegal-Bench（2025 年 12 月发布）收录 10,450 条大陆法系成文法与修正案样本；LawBench、LexEval 汇总中文法律考试、司法文书、罪名与法条检索数据。</p>
+              <p><strong>方法与搭建：</strong>BillSum 以摘要生成指标评测长法案压缩能力；VLegal-Bench 将任务按层级结构与新旧修正案版本关系分组评测；LawBench 与 LexEval 按多任务法律能力分类评测语言模型。</p>
+              <p><strong>验证过程与结果：</strong>VLegal-Bench 论文报告被测模型在宏观概念与一般法条问答上达到 80%–90%，在要求精确到具体「条、款、项」及修正案溯源的任务上得分降至 43%–59%。四组项目均在 GitHub 公开。</p>
+              <p><strong>适用范围与公开边界：</strong>主要评测既有法案摘要、层级解析与司法问答理解，不包含新法案创制质量评测。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2512.14554" target="_blank" rel="noopener noreferrer">VLegal-Bench 论文 arXiv:2512.14554</a> · <a href="https://github.com/FiscalNote/BillSum" target="_blank" rel="noopener noreferrer">BillSum</a> · <a href="https://github.com/CMC-OPENAI/VLegal-Bench" target="_blank" rel="noopener noreferrer">VLegal-Bench</a> · <a href="https://github.com/open-compass/LawBench" target="_blank" rel="noopener noreferrer">LawBench</a> · <a href="https://github.com/CSHaitao/LexEval" target="_blank" rel="noopener noreferrer">LexEval</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="bench-scope">评测对象：法案摘要与层级理解</span>
+          <a class="repo-card" href="https://github.com/FiscalNote/BillSum" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">FiscalNote/BillSum</span>
+          </a>
+          <a class="repo-card" href="https://github.com/CMC-OPENAI/VLegal-Bench" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">CMC-OPENAI/VLegal-Bench</span>
+          </a>
+          <a class="repo-card" href="https://github.com/open-compass/LawBench" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">open-compass/LawBench</span>
+          </a>
+          <a class="repo-card" href="https://github.com/CSHaitao/LexEval" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">CSHaitao/LexEval</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2512.14554" target="_blank" rel="noopener noreferrer">VLegal-Bench 论文 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 28: TaxCalcBench -->
+      <article class="catalog-item" id="taxbench" data-tags="bench github formal llm">
+        <div class="col-left">
+          <h3>TaxCalcBench</h3>
+          <small class="meta-org">税法计算基准 · Column Tax · 2025–2026</small>
+          <div class="item-tags">
+            <span class="tech-tag">评测基准</span>
+            <span class="tech-tag">规则代码</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">由税务软件分析人员手工编制 51 组联邦税务案例检验整份申报表计算。原论文第 4.2 节报告纯 LLM（Gemini 2.5 Pro）严格逐行正确率为 81.22%、严格整表正确率为 32.35%；2026 年 Law&amp;Order 采用先编译符号逻辑的路径，在同一基准报告 100% 整表正确率。</p>
+          <div class="metrics">
+            <span class="metric-pill">51 组手工联邦税案</span>
+            <span class="metric-pill">原论文逐行 81.22% / 整表 32.35%</span>
+            <span class="metric-pill">2026 符号编译报告 100%</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>原论文手工编制 51 组美国联邦所得税案例，覆盖不同收入结构、申报身份、抵免与扣除；输入为已整理好的结构化资料，参考答案为核定申报表。</p>
+              <p><strong>方法与搭建：</strong>对现成模型在各推理预算下重复运行 4 次，分别统计单行与整表、严格与宽松口径正确率；2026 年后续工作（Law&amp;Order）改为先将税法说明转译为确定性符号逻辑再执行计算。</p>
+              <p><strong>验证过程与结果：</strong>原论文报告 Gemini 2.5 Pro 严格逐行正确率 81.22%、严格整表正确率 32.35%，并记录了模型未按税表区间查表而直接套边际税率导致下游行级联出错的案例；2026 年 Law&amp;Order 报告整表 100%（同期对比独立 LLM 最高约 66%）。</p>
+              <p><strong>适用范围与公开边界：</strong>原论文假设前期票据收集与信息整理无误；GitHub 新版已扩展加入州税与 PDF 输入，复核原表数值需对应 README 中的论文提交快照版本。</p>
+              <p class="sources"><a href="https://arxiv.org/html/2507.16126v1" target="_blank" rel="noopener noreferrer">论文第 3–4 节</a> · <a href="https://github.com/column-tax/tax-calc-bench" target="_blank" rel="noopener noreferrer">GitHub 数据和评测程序</a> · <a href="https://taxcalcbench.ai/" target="_blank" rel="noopener noreferrer">分年度榜单</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="bench-scope">评测对象：税法申报表计算</span>
+          <a class="repo-card" href="https://github.com/column-tax/tax-calc-bench" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">column-tax/tax-calc-bench</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/html/2507.16126v1" target="_blank" rel="noopener noreferrer">论文 arXiv:2507.16126 ↗</a>
+            <a href="https://taxcalcbench.ai/" target="_blank" rel="noopener noreferrer">分年度实时榜单 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 29: LegalBench -->
+      <article class="catalog-item" id="legalbench" data-tags="bench github llm">
+        <div class="col-left">
+          <h3>LegalBench</h3>
+          <small class="meta-org">综合法律推理基准 · Stanford HazyResearch · 2023</small>
+          <div class="item-tags">
+            <span class="tech-tag">评测基准</span>
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">由法律专业人员协作设计 162 项独立可评分小任务，横向评测 20 个开源与商业语言模型在议题识别、规则检索、规则结论、规则解释、修辞理解与法律文本理解六类能力上的表现。</p>
+          <div class="metrics">
+            <span class="metric-pill">162 项细分任务</span>
+            <span class="metric-pill">20 个模型横向对比</span>
+            <span class="metric-pill">6 类法律推理维度</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>由 Neel Guha 等人与多位法律从业者共同编写与整理，覆盖判例、合同、成文法条款与事实情景，共 162 项任务。</p>
+              <p><strong>方法与搭建：</strong>将法律实务拆解为可自动评分的独立任务，原论文采用少样本提示（few-shot prompting）在统一评测脚本下对比 20 个开源与商业模型。</p>
+              <p><strong>验证过程与结果：</strong>公开仓库提供各任务说明、样例、测试数据与评分代码，按六大能力维度分别汇总模型得分。</p>
+              <p><strong>适用范围与公开边界：</strong>任务设计面向既有法律规则下的理解、解释与适用，不涉及新法创制或政策社会影响评估。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2308.11462" target="_blank" rel="noopener noreferrer">原论文 arXiv:2308.11462</a> · <a href="https://github.com/HazyResearch/legalbench" target="_blank" rel="noopener noreferrer">题集和评分代码</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="bench-scope">评测对象：既有法律理解与推理</span>
+          <a class="repo-card" href="https://github.com/HazyResearch/legalbench" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">HazyResearch/legalbench</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2308.11462" target="_blank" rel="noopener noreferrer">论文 arXiv:2308.11462 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 30: LegalBench-RAG -->
+      <article class="catalog-item" id="rag" data-tags="bench github llm">
+        <div class="col-left">
+          <h3>LegalBench-RAG</h3>
+          <small class="meta-org">法律检索基准 · ZeroEntropy AI · 2024</small>
+          <div class="item-tags">
+            <span class="tech-tag">评测基准</span>
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">将 6,858 组法律问答的依据精确定位回原始合同与文件的字符级区间，同时以字符级精确率与召回率评测检索系统，区分「精确定位证据」与「返回整份长文档」。</p>
+          <div class="metrics">
+            <span class="metric-pill">6,858 组字符级溯源</span>
+            <span class="metric-pill">精确率 + 召回率双口径</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>在现有法律问答数据集基础上，将每道题的支撑依据人工或规则对齐回合同等原文，记录文件标识与起止字符区间，形成 6,858 组检索参考答案。</p>
+              <p><strong>方法与搭建：</strong>评测程序接收检索系统返回的文本片段，按字符区间重叠度计算精确率（返回内容中相关字符比例）与召回率（目标依据字符被覆盖比例）。</p>
+              <p><strong>验证过程与结果：</strong>仓库公开评测脚本与数据集结构，可用于单独横向比较不同分块策略、向量模型与重排器的检索定位表现。</p>
+              <p><strong>适用范围与公开边界：</strong>仅评测检索环节的字符定位精度，不评估下游语言模型对检出条款的推理与解释正确性。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2408.10343" target="_blank" rel="noopener noreferrer">论文 arXiv:2408.10343</a> · <a href="https://github.com/ZeroEntropy-AI/legalbenchrag" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="bench-scope">评测对象：法律文档字符级检索</span>
+          <a class="repo-card" href="https://github.com/ZeroEntropy-AI/legalbenchrag" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">ZeroEntropy-AI/legalbenchrag</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2408.10343" target="_blank" rel="noopener noreferrer">论文 arXiv:2408.10343 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 31: Large Legal Fictions -->
+      <article class="catalog-item" id="fiction" data-tags="bench github llm">
+        <div class="col-left">
+          <h3>Large Legal Fictions</h3>
+          <small class="meta-org">法律事实幻觉评测 · Stanford RegLab · 2024</small>
+          <div class="item-tags">
+            <span class="tech-tag">评测基准</span>
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">随机抽取美国各层级联邦法院真实案件，围绕可核实案件事实及故意植入的错误前提构造测试题。原论文报告当时主流通用模型在无外部检索条件下产生 58% 至 88% 的法律幻觉率（GPT-4 为 58%，Llama 2 为 88%）。</p>
+          <div class="metrics">
+            <span class="metric-pill">GPT-4 幻觉率 58%</span>
+            <span class="metric-pill">Llama 2 幻觉率 88%</span>
+            <span class="metric-pill">含错误前提诱导题</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>从美国不同层级的联邦法院数据库中随机抽样真实判例，围绕案件名称、审理法院、判决日期与核心裁决等可核查事实构造问答，并设计带虚假前提的诱导问题。</p>
+              <p><strong>方法与搭建：</strong>直接向不带外部法律数据库检索的通用语言模型提问，核查输出是否与法院官方记录一致，以及模型是否顺着虚假前提编造细节。</p>
+              <p><strong>验证过程与结果：</strong>原论文报告当时的 ChatGPT-4 幻觉率为 58%、Llama 2 幻觉率为 88%，代码与题目生成脚本在 GitHub 公开。</p>
+              <p><strong>适用范围与公开边界：</strong>数值对应论文测试时期的问题集与未接入检索工具的底座模型版本，不可直接等同于新版带检索法律产品表现。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2401.01301" target="_blank" rel="noopener noreferrer">论文 arXiv:2401.01301</a> · <a href="https://github.com/reglab/legal_hallucinations" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="bench-scope">评测对象：判例事实幻觉</span>
+          <a class="repo-card" href="https://github.com/reglab/legal_hallucinations" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">reglab/legal_hallucinations</span>
+          </a>
+          <div class="link-list">
+            <a href="https://arxiv.org/abs/2401.01301" target="_blank" rel="noopener noreferrer">论文 arXiv:2401.01301 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 32: MaLAB -->
+      <article class="catalog-item" id="malab" data-tags="bench github agent llm">
+        <div class="col-left">
+          <h3>MaLAB</h3>
+          <small class="meta-org">德国法律文书评测基准 · 曼海姆大学 WBSG · 2025–2026</small>
+          <div class="item-tags">
+            <span class="tech-tag">评测基准</span>
+            <span class="tech-tag">多智能体</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">包含 90 个德国真实法学案例（公开集 45 案、私有集 45 案，含巴伐利亚国家考试真题），支持单次模型调用、命令行 Agent 与桌面 Agent 提交完整法律文书，由三模型裁判按细则逐条核查并经法律人员抽查；公开集最高内容分为 85.1%。</p>
+          <div class="metrics">
+            <span class="metric-pill">90 案（公开 45 / 私有 45）</span>
+            <span class="metric-pill">公开集最高 85.1% 内容分</span>
+            <span class="metric-pill">人工抽查一致 93%–95%</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p class="lede">法律意见可能有多种写法，评测回到文书原文中逐项核查哪些论证成立、哪些问题被遗漏。Aaron Steiner 为项目页推荐引用首位作者，项目页注明论文仍在准备，方法和结果以官方项目页及代码仓库披露为准。</p>
+              <dl class="stats">
+                <div><dt>法律案例</dt><dd>90</dd></div>
+                <div><dt>公开集</dt><dd>45</dd></div>
+                <div><dt>私有集</dt><dd>45</dd></div>
+              </dl>
+              <div class="chapter">
+                <h3>数据来源</h3>
+                <p>两组各有公法、刑法、民法 15 案。公开集有 43 案来自德国法律教育期刊 ZJS，经 BenGER 取得，另有 2 案来自 OpenRewi 行政法案例集，要求按德国法律考试体例写完整意见。私有集的 15 道公法题来自巴伐利亚第二阶段国家考试，其余 30 道来自法律教育期刊与州司法行政部门培训课程，要求起草判决、诉状、客户信函或检察官决定（部分案件需两到三份文书）；私有集参考答案与细则不公开，仅公布汇总结果。</p>
+                <p class="sources"><a href="https://wbsg-uni-mannheim.github.io/MaLAB/#tasks" target="_blank" rel="noopener noreferrer">项目题集说明</a> · <a href="https://github.com/wbsg-uni-mannheim/MaLAB#readme" target="_blank" rel="noopener noreferrer">GitHub README 与许可</a></p>
+              </div>
+              <div class="chapter">
+                <h3>方法与搭建</h3>
+                <p>每案有独立任务目录，包含指令、案情、附件与指定交付文件名（例如「两笔汽车交易」案从 <code>documents/sachverhalt.md</code> 读取事实并将法律意见保存为 <code>fallloesung.md</code>）。评测覆盖三类运行方式：</p>
+                <ul>
+                  <li><strong>单次模型调用：</strong>一次返回书面答案。</li>
+                  <li><strong>命令行 Agent：</strong>在 OpenCode、Codex CLI 或 Claude Code 中多轮起草和修订；Codex 另有一组开启网页搜索并屏蔽已知参考解答来源。</li>
+                  <li><strong>桌面 Agent：</strong>通过 Claude Cowork 和 ChatGPT Work 运行，每案开新会话，工具权限与联网按各产品默认设置。</li>
+                </ul>
+                <p>评分通过 Python 的 <code>evaluation.run</code> 调用，输入任务目录、答案文件和评分委员会配置。仓库公开第一阶段逐案答案、提示词、运行元数据、逐条评分及联网组访问来源。</p>
+                <p class="sources"><a href="https://github.com/wbsg-uni-mannheim/MaLAB#results" target="_blank" rel="noopener noreferrer">运行结果与文件结构</a> · <a href="https://github.com/wbsg-uni-mannheim/MaLAB#judging-an-answer" target="_blank" rel="noopener noreferrer">评分入口</a></p>
+              </div>
+              <div class="chapter">
+                <h3>验证过程与结果</h3>
+                <p>团队用模型拆解参考答案生成逐条通过或不通过的评分细则（例如「两笔汽车交易」案含 24 条要求），合并重复项并用参考解答及缺陷答卷反测。评分由两模型先判、分歧交第三模型裁定，每条附答卷原文证据；论证与规则适用项另计写作方法分。法律人员抽查中，有明确人工判断的条目约 93%–95% 与模型一致（人工评审者可见模型判定）。公开集上，Claude Code 搭配 Claude Opus 5.5 得 85.1% 内容分，Codex CLI 搭配 GPT-6 Astra 得 82.7%。</p>
+                <p class="sources"><a href="https://wbsg-uni-mannheim.github.io/MaLAB/#rubric-validation" target="_blank" rel="noopener noreferrer">评分细则验证</a> · <a href="https://wbsg-uni-mannheim.github.io/MaLAB/#automated-judging" target="_blank" rel="noopener noreferrer">自动评分</a> · <a href="https://wbsg-uni-mannheim.github.io/MaLAB/#evaluation-results" target="_blank" rel="noopener noreferrer">实验结果</a></p>
+              </div>
+              <div class="chapter">
+                <h3>适用范围与公开边界</h3>
+                <p>部分案例复跑时均分最多变化约 2 个百分点、单案最多约 13 个百分点；团队亦报告曾有联网 Agent 搜到参考解答，屏蔽来源后重跑了受影响案件。该基准评测德国既有成文法系下的法学考试与司法实务文书写作，不评测立法起草。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="bench-scope">评测对象：德国法律考试与实务文书</span>
+          <a class="repo-card" href="https://github.com/wbsg-uni-mannheim/MaLAB" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">wbsg-uni-mannheim/MaLAB</span>
+          </a>
+          <div class="link-list">
+            <a href="https://wbsg-uni-mannheim.github.io/MaLAB/#tasks" target="_blank" rel="noopener noreferrer">MaLAB 官方项目页 ↗</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 板块 5：法律模型与商业产品 ==================== -->
+  <section class="report-section catalog-section" id="models" data-total="4">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">05</span>法律模型与商业产品</h2>
+        <p class="section-desc">面向判例分类、法律语料表征、律所实务 Agent 工作流与判例检索的垂直模型及商业系统。</p>
+      </div>
+      <span class="section-counter" data-section-counter>4 项</span>
+    </div>
+
+    <div class="catalog-list">
+      <!-- 33: Lawma -->
+      <article class="catalog-item" id="lawma" data-tags="github llm">
+        <div class="col-left">
+          <h3>Lawma</h3>
+          <small class="meta-org">判例分类模型 · 监督微调 · 2024</small>
+          <div class="item-tags">
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">在 260 项美国法院判例分类任务上对 Llama 3 8B Instruct 进行监督微调。论文报告其跨任务平均准确率为 81.9%，比同一实验中的 GPT-4 高出 20 个百分点。</p>
+          <div class="metrics">
+            <span class="metric-pill">260 项判例分类任务</span>
+            <span class="metric-pill">平均准确率 81.9%</span>
+            <span class="metric-pill">较同实验 GPT-4 +20 pp</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>带有结构化属性标注的美国法院判决数据库，转化为 260 项分类任务。</p>
+              <p><strong>方法与搭建：</strong>以开源 Llama 3 8B Instruct 为底座，将多项判例属性标注统一转为多任务监督微调数据，训练单一 8B 模型。</p>
+              <p><strong>验证过程与结果：</strong>将模型预测类别与数据库既有标签逐项比对，论文给出总体平均准确率（81.9%）及逐任务细项比较，并开源代码仓库 <code>socialfoundations/lawma</code>。</p>
+              <p><strong>适用范围与公开边界：</strong>任务目标为既判案件的结构化分类，未涉及立法条文起草或法规实施后效果评测。</p>
+              <p class="sources"><a href="https://github.com/socialfoundations/lawma" target="_blank" rel="noopener noreferrer">GitHub socialfoundations/lawma</a> · <a href="https://openreview.net/notes/edits/attachment?id=UX9n3u4ahs&name=pdf" target="_blank" rel="noopener noreferrer">OpenReview 论文 PDF</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <a class="repo-card" href="https://github.com/socialfoundations/lawma" target="_blank" rel="noopener noreferrer">
+            <span class="gh-kicker">GitHub ↗</span>
+            <span class="gh-name">socialfoundations/lawma</span>
+          </a>
+          <div class="link-list">
+            <a href="https://openreview.net/notes/edits/attachment?id=UX9n3u4ahs&name=pdf" target="_blank" rel="noopener noreferrer">论文 PDF ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 34: SaulLM -->
+      <article class="catalog-item" id="saullm" data-tags="llm">
+        <div class="col-left">
+          <h3>SaulLM</h3>
+          <small class="meta-org">法律继续预训练模型 · Mistral 7B · 2024</small>
+          <div class="item-tags">
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">从约 940 亿 token 法律原始来源（含判例、欧盟与英国立法文本、美国专利及法庭记录）中清洗去重出约 300 亿 token，基于 Mistral 7B 继续预训练并开展指令微调。</p>
+          <div class="metrics">
+            <span class="metric-pill">原始 940 亿 → 清洗 300 亿 token</span>
+            <span class="metric-pill">含欧盟 / 英国立法文本</span>
+            <span class="metric-pill">Mistral 7B 底座</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>汇集判例、欧盟和英国立法文本、美国专利与法庭记录（部分法庭录音由 Whisper 转录），原始语料约 940 亿 token，经清洗去重保留约 300 亿 token，并混入少量通用语料。</p>
+              <p><strong>方法与搭建：</strong>以 Mistral 7B 为基础先执行领域继续预训练，再混合通用指令与法律任务数据进行指令微调。</p>
+              <p><strong>验证过程与结果：</strong>论文使用 LegalBench-Instruct 等法律问答与理解题集与其他开源模型对比作答表现。</p>
+              <p><strong>适用范围与公开边界：</strong>评测限于既有法律文本理解与指令作答，未包含法条实施后果模拟或真实立法场景测试；未核实完整训练脚本对应 GitHub 源码。</p>
+              <p class="sources"><a href="https://arxiv.org/html/2403.03883v1" target="_blank" rel="noopener noreferrer">论文第 2 至 4 节 arXiv:2403.03883v1</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="no-repo">未核实对应源码</span>
+          <div class="link-list">
+            <a href="https://arxiv.org/html/2403.03883v1" target="_blank" rel="noopener noreferrer">论文 arXiv:2403.03883v1 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 35: Harvey -->
+      <article class="catalog-item" id="harvey" data-tags="agent llm">
+        <div class="col-left">
+          <h3>Harvey</h3>
+          <small class="meta-org">商业法律 Agent 工作流 · 评测 2.0</small>
+          <div class="item-tags">
+            <span class="tech-tag">多智能体</span>
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">面向律所与企业法务的商业法律工作流平台。其公开的 Legal Agent Benchmark 2.0 将实务拆分为 100 项任务（诉讼 40、交易 40、公司法务 10、监管 10），按量表逐项核查必备要求。</p>
+          <div class="metrics">
+            <span class="metric-pill">100 项实务任务</span>
+            <span class="metric-pill">诉讼 40 / 交易 40 / 法务 10 / 监管 10</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>按公开产品说明，生产系统接入客户文件、先例库及可检索法律来源；评测集由平台团队结合律所实务任务编制，包含留出测试题。</p>
+              <p><strong>方法与搭建：</strong>工作流按任务类型拆解步骤并调用不同底层模型，完整生产训练数据、提示编排与路由配方未对外公开。</p>
+              <p><strong>验证过程与结果：</strong>Legal Agent Benchmark 2.0 共 100 项任务，评测按任务量表检查各项必备条件，漏掉关键项即影响整题通过判定。</p>
+              <p><strong>适用范围与公开边界：</strong>属闭源商业法律产品，评测基准由厂商自行发布，公开资料未提供第三方复现代码或公共立法创制测试。</p>
+              <p class="sources"><a href="https://eu.help.harvey.ai/articles/harvey-faq" target="_blank" rel="noopener noreferrer">产品说明</a> · <a href="https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0" target="_blank" rel="noopener noreferrer">评测 2.0</a> · <a href="https://www.harvey.ai/blog/legal-agent-benchmark-initial-results" target="_blank" rel="noopener noreferrer">公开评测方法</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="no-repo">未核实对应源码</span>
+          <div class="link-list">
+            <a href="https://eu.help.harvey.ai/articles/harvey-faq" target="_blank" rel="noopener noreferrer">产品说明 FAQ ↗</a>
+            <a href="https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0" target="_blank" rel="noopener noreferrer">Benchmark 2.0 介绍 ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 36: CoCounsel -->
+      <article class="catalog-item" id="cocounsel" data-tags="llm">
+        <div class="col-left">
+          <h3>CoCounsel</h3>
+          <small class="meta-org">检索增强法律分析 · Thomson Reuters / Westlaw</small>
+          <div class="item-tags">
+            <span class="tech-tag">模型与 RAG</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">接入 Westlaw 判例与法条、KeyCite 判例效力记录及 Practical Law 编辑资料，生成附带原文链接的法律分析。斯坦福法学院独立研究在对当时版本核查时，记录了引文存在但不支持对应结论的情形。</p>
+          <div class="metrics">
+            <span class="metric-pill">Westlaw + KeyCite 检索</span>
+            <span class="metric-pill">含斯坦福独立引文核查</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>检索库包含 Thomson Reuters 旗下的 Westlaw 判例和法条库、KeyCite 效力状态记录以及 Practical Law 实务资料。</p>
+              <p><strong>方法与搭建：</strong>产品说明描述系统先规划检索步骤、逐步提取法律依据，再汇总生成带原文出处链接的分析文本；内部模型细节与检索排序实现未公开。</p>
+              <p><strong>验证过程与结果：</strong>斯坦福法学院独立研究从「来源是否存在且有效」与「引文原文是否确实支持模型结论」两步进行核查，在当时测试的产品版本与样本中同时记录到两类问题，其中包括引用真实判例但原文并不支持所作陈述的案例。</p>
+              <p><strong>适用范围与公开边界：</strong>属闭源商业产品；斯坦福评测结果对应当时的产品版本与问题样本，不直接代表后续更新版本表现。</p>
+              <p class="sources"><a href="https://legal.thomsonreuters.com/en/products/cocounsel-legal/features" target="_blank" rel="noopener noreferrer">产品工作流</a> · <a href="https://law.stanford.edu/publications/hallucination-free-assessing-the-reliability-of-leading-ai-legal-research-tools/" target="_blank" rel="noopener noreferrer">斯坦福独立评测</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="no-repo">未核实对应源码</span>
+          <div class="link-list">
+            <a href="https://legal.thomsonreuters.com/en/products/cocounsel-legal/features" target="_blank" rel="noopener noreferrer">产品工作流资料 ↗</a>
+            <a href="https://law.stanford.edu/publications/hallucination-free-assessing-the-reliability-of-leading-ai-legal-research-tools/" target="_blank" rel="noopener noreferrer">斯坦福独立幻觉评测 ↗</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 板块 6：实施后实证追踪 ==================== -->
+  <section class="report-section catalog-section" id="followup" data-total="1">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">06</span>实施后实证追踪</h2>
+        <p class="section-desc">政策颁布生效后的统计追踪与事前财政预期对照案例；本轮检索未发现针对事后因果归因与自动修法的公开 AI Benchmark。</p>
+      </div>
+      <span class="section-counter" data-section-counter>1 项</span>
+    </div>
+
+    <div class="catalog-list">
+      <!-- 37: UK Soft Drinks Levy -->
+      <article class="catalog-item" id="levy" data-tags="">
+        <div class="col-left">
+          <h3>英国软饮料征费实证研究</h3>
+          <small class="meta-org">政策事后追踪 · PLOS Medicine &amp; 英国 OBR</small>
+          <div class="item-tags">
+            <span class="tech-tag">统计追踪</span>
+          </div>
+        </div>
+        <div class="col-mid">
+          <p class="lead-summary">追踪英国主要超市 2015 年 9 月至 2019 年 2 月共 209,637 条饮品观测：到 2019 年 2 月，干预组中含糖量高于低档征费门槛的饮品占比相对事前趋势推算低 33.8 个百分点；企业提前调整配方后，英国 OBR 将年均征费收入预期由 5 亿英镑下调至约 2.4 亿英镑。</p>
+          <div class="metrics">
+            <span class="metric-pill">85 时间点 / 209,637 条观测</span>
+            <span class="metric-pill">超门槛饮品占比 −33.8 pp</span>
+            <span class="metric-pill">OBR 预期 5 亿 → 2.4 亿英镑</span>
+          </div>
+          <details class="item-details">
+            <summary>数据来源、方法与验证</summary>
+            <div class="detail-body">
+              <p><strong>数据来源：</strong>独立研究采集英国主要超市网站 2015 年 9 月至 2019 年 2 月的 85 个时间点、共 209,637 条饮品营养成分记录；财政预期数据来自英国预算责任办公室（OBR）2018 年 3 月报告与政府税收统计口径说明。</p>
+              <p><strong>方法与搭建：</strong>采用受控中断时间序列统计模型（非 AI 或规则模拟系统），沿用政策公布前趋势推算无政策反事实走势，并以征费豁免的果汁和奶类饮品作平行对照组。</p>
+              <p><strong>验证过程与结果：</strong>到 2019 年 2 月，干预组中含糖量高于低档征费门槛的饮品占比相对趋势推算低 33.8 个百分点（95% 置信区间 33.3 至 34.4 个百分点）。政府公布计划时对 2019–20 年度收入目标为 5 亿英镑，OBR 于 2018 年 3 月将自 2018–19 年度起的年均收入预期下调至约 2.4 亿英镑。</p>
+              <p><strong>适用范围与公开边界：</strong>超市观测指标衡量货架饮品成分构成而非实际消费量；两项财政数字均属不同年度的事前预期口径，核验实收需查阅同年度财政决算；未核实与论文完全对应的 GitHub 仓库。</p>
+              <p class="sources"><a href="https://obr.uk/docs/dlm_uploads/EFO-MaRch_2018.pdf#page=127" target="_blank" rel="noopener noreferrer">英国预算责任办公室第 4.83 段</a> · <a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1003025" target="_blank" rel="noopener noreferrer">PLOS Medicine 追踪研究</a> · <a href="https://www.gov.uk/government/statistics/quality-report-soft-drinks-industry-levy-statistics/quality-report-soft-drinks-industry-levy-statistics" target="_blank" rel="noopener noreferrer">税收统计口径</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="col-right">
+          <span class="no-repo">未核实对应源码</span>
+          <div class="link-list">
+            <a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1003025" target="_blank" rel="noopener noreferrer">PLOS Medicine 论文 ↗</a>
+            <a href="https://obr.uk/docs/dlm_uploads/EFO-MaRch_2018.pdf#page=127" target="_blank" rel="noopener noreferrer">英国 OBR 财政报告 ↗</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 板块 8：其他研究存档（原样保留） ==================== -->
+  <section class="report-section" id="archive">
+    <div class="section-head">
+      <div>
+        <h2><span class="section-num">存档</span>其他研究存档</h2>
+        <p class="section-desc">以下完整保留此前单独整理的跨领域评测资料：多智能体社会模拟、实时预测基准、扩展阅读、WebMall 购物任务与跨领域评分对照。</p>
+      </div>
+    </div>
+
+    <div class="archive-wrap">
+      <details>
+        <summary>多智能体社会模拟（OASIS · AgentSociety · LLM 社会惯例 · GovSim · SOTOPIA）</summary>
+        <section id="multi-agent-studies">
+          <h2>社会模拟研究索引</h2>
+          <p class="lede">选一个问题，查看模拟过程、公开结果和复现材料。以下依据论文和仓库整理，尚未独立重跑实验。</p>
+          <div class="index">
+            <div class="labels"><span>研究项目</span><span>实验问题</span><span>结果与什么核对</span><span></span></div>
+            <a href="#oasis-study"><b>OASIS</b><span>一条帖子如何引发跟风？</span><span>真实转发记录与真人投票实验</span><i>↓</i></a>
+            <a href="#agentsociety-study"><b>AgentSociety</b><span>政策与灾害怎样改变城市生活？</span><span>既有社会研究观察到的群体变化</span><i>↓</i></a>
+            <a href="#ai-norms-study"><b>LLM 社会惯例实验</b><span>少数人能改变多数人的习惯吗？</span><span>命名实验与简化模型</span><i>↓</i></a>
+            <a href="#govsim-study"><b>GovSim</b><span>共同使用的资源能维持多久？</span><span>逐轮资源余量与耗尽条件</span><i>↓</i></a>
+            <a href="#sotopia-study"><b>SOTOPIA</b><span>双方谈判时，谁能实现自己的目标？</span><span>真人角色扮演与评分</span><i>↓</i></a>
+          </div>
+          <div class="chapter" id="oasis-study">
+            <h3>OASIS</h3>
+            <div>
+              <p><strong>模拟怎么搭。</strong>用用户档案、初始关注关系和帖子启动类 X 或 Reddit 环境。每轮由推荐系统选择 Agent 能看到的内容。Agent 的关注、点赞、评论或转发写回环境，下一轮看到的内容会随之改变。</p>
+              <p><strong>怎么和现实核对。</strong>论文把模拟转发形成的传播结构与真实 X 传播记录比较。Reddit 实验改变帖子的初始赞踩，再把模拟投票反应与既有真人实验比较。模拟 Agent 的从众反应比真人更强。百万 Agent 的谣言实验是另一个受控场景，规模本身不能验证传播预测。</p>
+              <p><strong>复现材料。</strong>仓库提供环境、推荐模块和示例，并链接数据。论文附录列出场景输入和指标。可从公开材料重建示例。百万规模运行还涉及模型推理资源，本轮没有核实论文各图是否均有对应的逐轮日志。</p>
+              <p class="sources"><a href="https://arxiv.org/html/2411.11581v2" target="_blank" rel="noopener noreferrer">论文第 2–4 节及附录 E、F</a> · <a href="https://www.camel-ai.org/blogs/oasis" target="_blank" rel="noopener noreferrer">项目说明</a> · <a href="https://github.com/camel-ai/oasis" target="_blank" rel="noopener noreferrer">GitHub 和数据入口</a></p>
+            </div>
+          </div>
+          <div class="chapter" id="agentsociety-study">
+            <h3>AgentSociety</h3>
+            <div>
+              <p><strong>模拟怎么搭。</strong>把 Agent 放进有交通、社交网络和经济活动的城市环境。Agent 根据自身状态安排行程、传递消息和作经济选择，环境继续更新时间与状态。研究者可以插入问卷和访谈，也可以改动政策或外部条件，观察模拟群体随后怎样变化。</p>
+              <p><strong>怎么和现实核对。</strong>论文分别展示极化、煽动性信息扩散、基本收入和飓风冲击等实验，对照的是各领域此前观察到的现象。它们的证据需要分开读。模拟问卷产生的是 Agent 自报，政策对照产生的是模型内部的效应。论文报告覆盖逾万 Agent 和约五百万次交互，其中包括 Agent 与环境的交互。</p>
+              <p><strong>复现材料。</strong>公开仓库和文档可用于搭建模拟并配置模型。论文 v2 的实验章节给出场景及图表。本轮尚未核实各实验是否都有一一对应的配置、现实微观数据和原始运行日志，因此框架可运行与整篇论文可重现应分别看。</p>
+              <p class="sources"><a href="https://arxiv.org/html/2502.08691v2" target="_blank" rel="noopener noreferrer">论文第 3–7 节</a> · <a href="https://agentsociety.readthedocs.io/" target="_blank" rel="noopener noreferrer">项目文档</a> · <a href="https://github.com/tsinghua-fib-lab/AgentSociety" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+            </div>
+          </div>
+          <div class="chapter" id="ai-norms-study">
+            <h3>LLM 社会惯例实验</h3>
+            <div>
+              <p><strong>模拟怎么搭。</strong>每轮随机选两名 Agent，各自从同一组选项中选一个名字。选得一样便配对成功。Agent 可以看到有限的个人交互记录，群体层面的普及率由研究者另行计算。形成惯例后，研究者让一定比例的 Agent 始终坚持另一选项，观察惯例是否改变。</p>
+              <p><strong>怎么和现实核对。</strong>实验借鉴真人命名协调和临界规模研究，论文中的直接比较还包括简化的多 Agent 模型。公开结果显示，模型和选项不同，惯例改变的门槛也不同。部分设置只需约 2% 的坚定参与者，另一些需要约 67%。这些比例属于具体实验条件。</p>
+              <p><strong>复现材料。</strong>作者同时公开代码与带 DOI 的代码和数据归档，可以用归档结果核对图表，也可尝试更新模型后重跑。若模型权重、提示或采样条件有变，新运行应单独报告。</p>
+              <p class="sources"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12077490/" target="_blank" rel="noopener noreferrer">Science Advances 正文</a> · <a href="https://github.com/Ariel-Flint-Ashery/AI-norms" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://doi.org/10.5281/zenodo.14937173" target="_blank" rel="noopener noreferrer">实验归档</a></p>
+            </div>
+          </div>
+          <div class="chapter" id="govsim-study">
+            <h3>GovSim</h3>
+            <div>
+              <p><strong>模拟怎么搭。</strong>五个 Agent 多轮共享渔业、牧场或污染容量。Agent 交流并作出各自选择，环境按规则更新剩余资源。群体能否在后续回合继续使用资源，取决于实际选择的总和。</p>
+              <p><strong>怎么核对。</strong>主要结果来自环境的资源规则和行动轨迹。作者报告的基线实验覆盖三种场景与 15 个模型，45 个组合中有 2 个达到可持续合作，43 个出现崩溃。这是模拟场景的观察值。研究设计借鉴公地实验，本轮未核实主结果有同条件真人组可直接比较。</p>
+              <p><strong>复现材料。</strong>原仓库公开三种环境、运行入口和报告结果。另有第三方发布了重做版本及说明，仍需核对运行配置才可把两组成绩放在一起比较。本轮核查到公开材料与报告，未执行重跑。</p>
+              <p class="sources"><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/ca9567d8ef6b2ea2da0d7eed57b933ee-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">NeurIPS 论文</a> · <a href="https://github.com/giorgiopiatti/GovSim" target="_blank" rel="noopener noreferrer">原项目与 GitHub</a> · <a href="https://github.com/siddharthaBollam/govsim" target="_blank" rel="noopener noreferrer">第三方重做说明</a></p>
+            </div>
+          </div>
+          <div class="chapter" id="sotopia-study">
+            <h3>SOTOPIA</h3>
+            <div>
+              <p><strong>模拟怎么搭。</strong>两名参与者获得角色资料、共同情境和各自的目标，轮流说话或采取行动。对方的上一轮反应会进入下一轮决策。研究比较了模型与模型、模型与人等角色扮演条件。</p>
+              <p><strong>怎么用真人核对。</strong>研究纳入真人角色扮演，并比较评估方法。评分覆盖目标完成、关系和行为规范等方面。论文报告，在 SOTOPIA-hard 子集上，GPT-4 的目标完成表现低于真人。这反映了受控角色扮演的差距，真实生活中的长期合作仍需其他证据。</p>
+              <p><strong>复现材料。</strong>公开仓库提供运行框架、情境和评估入口，项目页链接研究资源。要比较论文分数，需要保留角色配置、模型及裁判设置。本轮未复跑原论文的人类实验和完整模型组合。</p>
+              <p class="sources"><a href="https://arxiv.org/html/2310.11667" target="_blank" rel="noopener noreferrer">ICLR 论文</a> · <a href="https://www.sotopia.world/" target="_blank" rel="noopener noreferrer">项目站</a> · <a href="https://github.com/sotopia-lab/sotopia" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+            </div>
+          </div>
+        </section>
+      </details>
+
+      <details>
+        <summary>实时预测（Social Simulation Arena · ForecastBench · FutureX · Prophet Arena）</summary>
+        <section id="social-simulation">
+          <h2>实时预测</h2>
+          <p class="lede">预测提交后，要等真实结果公布才能计分。读榜时先看题目来自哪里、哪些题已经结算，以及参赛者是否答了同一批题。</p>
+          <div class="chapter" id="ssa">
+            <h3>Social Simulation Arena</h3>
+            <div>
+              <p><strong>数据怎么来。</strong>题目绑定一个外部发布方、明确被测人群和指定的一次未来发布，附已知历史观测。首季四周的 43 道已结算题来自六个来源，28 道来自 Civiqs。另有 Economist/YouGov 民调、纽约联储通胀预期、Google Trends 和维基百科阅读排名。第二季加入城市活动数据。对于部分延迟发布的城市数据，截止时间设在被测时期开始前。</p>
+              <p><strong>预测怎么跑。</strong>官方模型实验将问题和历史读数交给模型，部分配置可联网。外部 Agent 可连接端点接收结构化题目，用自己的模型、检索或人群模拟生成预测。输出可以是单一指标的预测分布、分组联合预测或排名。多数首季题在发布前 48 小时锁定。</p>
+              <p><strong>结果怎么核对。</strong>用指定来源的首次发布值结算并保留来源记录。数值分布用 CRPS，分组联合分布用能量分数，排名用 RBO。原始技能分与沿用上次观测值的基线比较。两两胜率则按每题赢过其他参赛方法的比例汇总，平局计半胜，漏答计零。仓库分开保存题目、冻结输入、提交和结算。</p>
+              <p><strong>公开实跑。</strong>2026 年 10 月 25 日的四周复盘覆盖 43 道已结算题。H2O.ai SuperAgent 的两两胜率为 67.3%，Apodex-FutureFlow 落后 0.7 个百分点，报告给出的区间不足以区分两者。10 月 13 日一题的 YouGov 注册选民支持率维持在 38.0%，该题没有模型或 Agent 超过沿用上次读数的基线。43 题中有 28 题来自同一机构，结论受这一来源构成影响。</p>
+              <p class="sources"><a href="https://www.media.mit.edu/projects/social-simulation-arena/overview/" target="_blank" rel="noopener noreferrer">MIT 项目页</a> · <a href="https://doi.org/10.5281/zenodo.23140107" target="_blank" rel="noopener noreferrer">协议预印本 v0.1</a> · <a href="https://github.com/Social-Atoms/social-sim-arena" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://social-simulation-arena.com/docs.html" target="_blank" rel="noopener noreferrer">赛季规则</a> · <a href="https://social-simulation-arena.com/blog.html" target="_blank" rel="noopener noreferrer">首季实跑复盘</a> · <a href="https://social-simulation-arena.com/" target="_blank" rel="noopener noreferrer">实时榜单</a></p>
+            </div>
+          </div>
+          <div class="chapter" id="forecastbench">
+            <h3>ForecastBench</h3>
+            <div>
+              <p><strong>数据怎么来。</strong>一类是从 ACLED、DBnomics、FRED 等时间序列按模板出题。同一序列问题可对应五种结算期限，从 7 天到 1 年。另一类是从 Kalshi、Metaculus 和 Polymarket 等平台取尚未结算的二元问题。论文快照与当前运营题量口径不同，当前文档写的是每两周抽取 500 道模型题和 200 道人类题。</p>
+              <p><strong>预测怎么跑。</strong>每轮发布题集，模型或人对每题报告事件发生概率。官方仓库包含出题、模型提示及评分流程。参评系统可以自行选择预测方式，题目和评分流程不要求构建多 Agent 社会。</p>
+              <p><strong>结果怎么核对。</strong>按各题指定数据或市场结算规则取得 0 或 1，用预测概率与结局的平方误差计算 Brier 分数。在线榜单还会校正题目难度，因为不同轮次加入的模型和人类组没有回答完全一样的题。难度校正后的指数与原始 Brier 分数是两种口径。</p>
+              <p><strong>公开实跑。</strong>论文在人类专家、普通公众和模型共同评测的 200 题样本上，报告专家组优于当时的最佳模型，p 值小于 0.01。数据仓库公开题集、已结算值和榜单历史，另提供预测下载。当前榜单里的后续模型与早期人类组跨轮比较，要结合难度校正理解。</p>
+              <p class="sources"><a href="https://arxiv.org/abs/2409.19839" target="_blank" rel="noopener noreferrer">ICLR 论文</a> · <a href="https://forecastbench.org/docs/" target="_blank" rel="noopener noreferrer">运行文档</a> · <a href="https://github.com/forecastingresearch/forecastbench" target="_blank" rel="noopener noreferrer">GitHub 代码</a> · <a href="https://github.com/forecastingresearch/forecastbench-datasets" target="_blank" rel="noopener noreferrer">公开数据与历史结果</a> · <a href="https://www.forecastbench.org/assets/pdfs/forecastbench_updated_methodology.pdf" target="_blank" rel="noopener noreferrer">评分方法更新</a></p>
+            </div>
+          </div>
+          <div class="chapter" id="futurex">
+            <h3>FutureX</h3>
+            <div>
+              <p><strong>数据怎么来。</strong>论文从两千多个候选网站筛到 195 个来源，包括预测市场及新闻、政府和实时数据站点。每天收集未发生事件，对部分来源用人工核验的模板生成题目。论文在 7 月 20 日至 8 月 3 日的样本中统计了 1,272 个事件，属论文取样，并非周榜题量。</p>
+              <p><strong>预测怎么跑。</strong>Agent 检索现实世界资料，并按题目格式提交选择、集合、排序或数值。周赛公开题集与截止时间，参赛者可本地运行并提交 JSON 或 JSONL，同时注明所用数据版本。公开 GitHub 入口是项目网站仓库，题集在 Hugging Face。公开资料不足以核实完整后台是否开放。</p>
+              <p><strong>结果怎么核对。</strong>按事件对应的结算日期获取后来公布的答案。论文区分选择、开放排序和开放数值题。项目周榜同时报告四档难度和总分。开放题和选择题的评分口径有区别，榜单总分不能直接读成答对题目的百分比。</p>
+              <p><strong>公开实跑。</strong>项目页有一轮 86 个事件的榜单。DeepSeek-V4-Pro 搭配 Agent0_v2 得 47.98 分，同一底座搭配 Agent0-TS_v3 得 47.93 分。两行能确认模型与框架一起计榜，不能据这一轮的细小分差判断哪套框架稳定更好。周榜和下一轮待预测题集是不同记录。</p>
+              <p class="sources"><a href="https://arxiv.org/pdf/2508.11987" target="_blank" rel="noopener noreferrer">论文与附录</a> · <a href="https://futurex-ai.github.io/" target="_blank" rel="noopener noreferrer">项目页与周榜</a> · <a href="https://github.com/Futurex-ai/Futurex-ai.github.io" target="_blank" rel="noopener noreferrer">网站 GitHub</a> · <a href="https://huggingface.co/datasets/futurex-ai/Futurex-Online" target="_blank" rel="noopener noreferrer">周赛题集与提交规则</a></p>
+            </div>
+          </div>
+          <div class="chapter" id="prophet-arena">
+            <h3>Prophet Arena</h3>
+            <div>
+              <p><strong>数据怎么来。</strong>原论文定期选取 Kalshi 未结算事件，利用明确的结算条款和市场概率做参照。当前项目说明还列出 Polymarket 和赛方自拟题，原论文与目前在线产品的来源范围不同。</p>
+              <p><strong>预测怎么跑。</strong>原实验用同一个联网搜索 Agent 收集新闻标题、摘要、时间和链接，再把研究资料与市场快照交给不同预测模型。在线系统可交固定上下文预测，也有允许自行查资料的 Agent 组。官方开发文档提供 Python SDK、版本化已结算事件、运行和评分入口。未核实官方生产后端 GitHub，公开参赛仓库可查看单个 Agent 如何接入。</p>
+              <p><strong>结果怎么核对。</strong>原论文对事件内各二元市场的概率误差计算 Brier 分数，再按事件平均，避免选项多的事件支配结果。在线榜同时报告难度校正后的 Arena score、原始预测准确度、概率校准和与市场的差异。Arena score 不是命中率。</p>
+              <p><strong>公开实跑。</strong>在线榜的一次 12 月 26 日评分快照中，Kimi K3.1 Pro 搭配 OpenCode 的 Arena score 为 86.60 ± 0.66，记录覆盖 1,099 个事件。Claude Fable 5.1 搭配 OpenCode 得 86.59 ± 0.59，覆盖 1,552 个事件。分差远小于所列不确定范围。在线榜和历史页可查已结算运行，SDK 文档中的命令输出示例不计作研究结果。</p>
+              <p class="sources"><a href="https://openreview.net/pdf/e933d72d5be180aa08651a0ce265dbd4704636f0.pdf" target="_blank" rel="noopener noreferrer">ICLR 论文</a> · <a href="https://www.prophetarena.co/developer" target="_blank" rel="noopener noreferrer">官方开发文档</a> · <a href="https://www.prophetarena.co/research/how-scoring-works" target="_blank" rel="noopener noreferrer">在线评分口径</a> · <a href="https://www.prophetarena.co/leaderboard/forecast" target="_blank" rel="noopener noreferrer">公开实跑榜</a> · <a href="https://github.com/BenRossJenkins/prophet-hacks-agent" target="_blank" rel="noopener noreferrer">公开参赛实现</a></p>
+            </div>
+          </div>
+        </section>
+      </details>
+
+      <details>
+        <summary>扩展阅读（与真人数据核对 · 多 Agent 环境与制度实验）</summary>
+        <section id="further">
+          <h2>扩展阅读</h2>
+          <div class="chapter">
+            <h3>与真人数据核对</h3>
+            <div>
+              <ul>
+                <li><strong>Stanford 千人访谈模拟。</strong>用一千多名参与者的深度访谈生成对应 Agent，再将调查与实验题的回答和同一位真人的回答比较，检验个体差异是否保留。 <a href="https://arxiv.org/abs/2411.10109" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://hai.stanford.edu/policy/simulating-human-behavior-with-ai-agents" target="_blank" rel="noopener noreferrer">研究说明</a></li>
+                <li><strong>Twin-2K-500。</strong>对 2,058 名美国受访者做四轮调查，共 500 道题。最后一轮重复部分任务，用真人重测的稳定性给数字分身评估提供参照。 <a href="https://arxiv.org/abs/2505.17479" target="_blank" rel="noopener noreferrer">论文</a></li>
+                <li><strong>OpinionQA。</strong>用公开民调比较模型与不同人口群体的答案分布。研究报告部分群体的意见反映较差。 <a href="https://arxiv.org/abs/2303.17548" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://github.com/tatsu-lab/opinions_qa" target="_blank" rel="noopener noreferrer">代码与数据</a></li>
+                <li><strong>SocioVerse / SocioVerse2。</strong>初代论文描述了一千万规模的用户池，在政治、新闻和经济领域做模拟。第二代扩展到随时间变化的社会模拟。用户池规模与实际部署的 Agent 数分别理解。 <a href="https://arxiv.org/abs/2504.10157" target="_blank" rel="noopener noreferrer">初代论文</a> · <a href="https://socioverse.fudan-disc.com/docs/about/" target="_blank" rel="noopener noreferrer">第二代项目文档</a></li>
+                <li><strong>AgentSociety。</strong>将有记忆和计划的 Agent 放入城市环境，研究极化、消息传播、基本收入和外部冲击。论文报告了逾万 Agent 的模拟，并与已有现实研究的部分结果对照。 <a href="https://arxiv.org/abs/2502.08691" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://github.com/GISChat/agentsociety" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="chapter">
+            <h3>多 Agent 环境与制度实验</h3>
+            <div>
+              <ul>
+                <li><strong>Generative Agents / Smallville。</strong>在虚拟小镇运行带记忆、反思和计划的角色，观察消息传播和共同活动如何出现。 <a href="https://github.com/joonspk-research/generative_agents" target="_blank" rel="noopener noreferrer">论文与代码</a></li>
+                <li><strong>Concordia。</strong>Agent 提出行动，由类似桌游主持人的 Game Master 根据情境和规则更新世界，再把变化反馈给 Agent。 <a href="https://github.com/google-deepmind/concordia" target="_blank" rel="noopener noreferrer">GitHub README</a></li>
+                <li><strong>GovSim。</strong>在渔业、牧场和污染三种公共资源场景中研究谈判与合作。由环境规则更新资源，观察资源和合作能否持续。 <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/ca9567d8ef6b2ea2da0d7eed57b933ee-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">NeurIPS 论文</a> · <a href="https://github.com/giorgiopiatti/GovSim" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><strong>OASIS。</strong>模拟类社交媒体平台，研究发帖、互动和内容曝光如何改变群体。仓库提供大规模模拟运行框架。 <a href="https://github.com/camel-ai/oasis" target="_blank" rel="noopener noreferrer">论文与 GitHub</a></li>
+                <li><strong>SOTOPIA / SOTOPIA-S4。</strong>让 Agent 或人扮演不同角色，在谈判和合作中追求各自目标，再评价目标完成与交互表现。S4 增加可配置评估、API 和网页界面。 <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/b3075b88e583a0e98d8b24338a613060-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">ICLR 论文</a> · <a href="https://github.com/sotopia-lab/sotopia" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://aclanthology.org/2025.naacl-demo.30/" target="_blank" rel="noopener noreferrer">S4 论文</a></li>
+                <li><strong>LLM 社会惯例实验。</strong>Ariel Flint Ashery 等让 Agent 反复配对做命名协调，观察惯例如何出现，以及坚持另一选项的少数派何时能改变惯例。 <a href="https://arxiv.org/abs/2410.08948" target="_blank" rel="noopener noreferrer">论文</a></li>
+                <li><strong>Melting Pot。</strong>让已训练的强化学习 Agent 进入不同的社会情境、遇到陌生搭档，测协作和任务表现能否延续。 <a href="https://github.com/google-deepmind/meltingpot" target="_blank" rel="noopener noreferrer">GitHub README</a></li>
+                <li><strong>The AI Economist。</strong>在模拟经济中同时训练劳动者 Agent 和政策制定者，观察劳动行为和税制如何相互改变，并比较模拟产出和公平。 <a href="https://arxiv.org/abs/2108.02755" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://github.com/salesforce/ai-economist" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><strong>PolicyEngine。</strong>将税收与福利条款编码，用同一批家庭数据运行现行规则和改革方案，比较家庭收入和财政结果。行为反应取决于所使用的模型假设。 <a href="https://www.policyengine.org/us/model" target="_blank" rel="noopener noreferrer">模型说明</a> · <a href="https://www.policyengine.org/us/research/final-2025-reconciliation-tax" target="_blank" rel="noopener noreferrer">法案分析</a></li>
+                <li><strong>Habermas Machine。</strong>真人提交意见、评价共同声明并提出批评，模型据反馈修订。公开仓库含偏好与排序等研究数据，以及提示版实现。 <a href="https://deepmind.google/research/publications/65220/" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://github.com/google-deepmind/habermas_machine" target="_blank" rel="noopener noreferrer">GitHub README</a></li>
+              </ul>
+            </div>
+          </div>
+          <p class="provenance">实时预测用未来公开结果检验，真人模拟用个人或群体的实际回答检验，制度实验则观察在给定规则和假设下的模拟结果。本节依据公开论文、项目页和仓库资料。</p>
+        </section>
+      </details>
+
+      <details>
+        <summary>WebMall 购物任务（4 模拟商店 · 4,421 商品报价 · 91 任务）</summary>
+        <section id="webmall">
+          <h2>WebMall 怎样测试购物 Agent？</h2>
+          <p class="lede">Aaron Steiner 是论文第二作者。下文的实验结果采用论文 v3，项目页另含较早模型的配置和轨迹。</p>
+          <dl class="stats">
+            <div><dt>模拟商店</dt><dd>4</dd></div>
+            <div><dt>商品报价</dt><dd>4,421</dd></div>
+            <div><dt>任务</dt><dd>91</dd></div>
+          </dl>
+          <div class="chapter">
+            <h3>商品和任务从哪里来？</h3>
+            <div>
+              <p>Web Data Commons 从 2024 年 10 月 Common Crawl 快照提取真实电商页面的 <code>schema.org</code> 报价。作者保留具备标题、描述、价格和币种的记录，用这四项去重，再用 fastText 筛选英文。带有 GTIN 或 MPN 等标识的报价可按同一实物分组。团队人工挑选电子产品报价并分配到四家店。</p>
+              <p>91 项任务分 11 类，从精确找货、模糊需求、兼容性和替代品，到比价、加购、结账及完整购物流程。题目由领域人员编写及交叉检查，经人工和 Agent 多轮试跑调整。每题有自然语言指令和预设正确报价 URL。</p>
+              <p class="sources"><a href="https://arxiv.org/html/2508.13024v3#S2" target="_blank" rel="noopener noreferrer">论文环境与报价数据</a> · <a href="https://arxiv.org/html/2508.13024v3#S3" target="_blank" rel="noopener noreferrer">论文题集</a></p>
+            </div>
+          </div>
+          <div class="chapter">
+            <h3>Agent 能看到什么、操作什么？</h3>
+            <div>
+              <p>四家商店使用不同的 WooCommerce 主题及人工设计的分类树。在 Docker 里运行 WordPress，每店独立 MariaDB，另有 Elasticsearch 和答案提交页。恢复脚本恢复店铺数据、启动服务并配置 URL。</p>
+              <p>Agent 端用 Python 3.11 或 3.12，安装项目自己的 BrowserGym、AgentLab 分支和 Playwright。Agent 看到任务要求及四家店的入口，在最多 50 步内打开页面、点击、填表和滚动。<code>run_webmall_study.py</code> 用于批量实验，<code>run_single_task.py</code> 用于单题。论文比较两个底座模型，分别测试无障碍树、无障碍树加记忆、无障碍树加截图和只看截图，共 8 种配置。项目页共列 16 种配置。</p>
+              <p class="sources"><a href="https://github.com/wbsg-uni-mannheim/WebMall#readme" target="_blank" rel="noopener noreferrer">GitHub README</a> · <a href="https://github.com/wbsg-uni-mannheim/WebMall/blob/main/docker_all/README.md" target="_blank" rel="noopener noreferrer">Docker 部署说明</a> · <a href="https://wbsg-uni-mannheim.github.io/WebMall/#baseline-experiments" target="_blank" rel="noopener noreferrer">配置及运行轨迹</a></p>
+            </div>
+          </div>
+          <div class="chapter">
+            <h3>买错、漏买和多买怎么算？</h3>
+            <div>
+              <p>找货题比较提交的报价 URL 集合，加购和结账题核对最终购物状态。全找对才算整题完成，漏选或多选都影响完成率。逐题计算精确率、召回率和 F1 再取平均，用来衡量部分完成。实验也统计步数、用时、token 和 API 费用。</p>
+              <p>GPT-5.4 使用无障碍树和短期记忆时，单独的加购与结账任务组完成率是 100%，搜索比价再结账的完整流程组为 75%，最低价搜索组为 63.33%。只看截图时，完整流程组为 25%。</p>
+              <p class="sources"><a href="https://arxiv.org/html/2508.13024v3#S4" target="_blank" rel="noopener noreferrer">论文评分方法与表 3</a></p>
+            </div>
+          </div>
+          <div class="chapter">
+            <h3>失败发生在哪一步？</h3>
+            <div>
+              <p><strong>先看环境当时给了什么。</strong>对照预设报价和当时可见的页面，区分商品没有出现在搜索结果里、商品出现了却没被选中、选对了却没进入订单这三种情况。</p>
+              <p><strong>再看记录能证明什么。</strong>订单能证明买了什么。追查为什么买错，还需要同一轮的页面记录和操作轨迹。只有汇总分数时，无法把问题归给搜索、选择或结账中的某一步。</p>
+              <p class="sources">以上是对评测证据的分析。论文未在上述分组成绩中给出这三类错误各自的占比。</p>
+            </div>
+          </div>
+        </section>
+      </details>
+
+      <details>
+        <summary>跨领域评分对照（MaLAB vs WebMall：从分数追到原始记录）</summary>
+        <section id="comparison">
+          <h2>从分数追到原始记录</h2>
+          <table>
+            <thead>
+              <tr><th scope="col">核对项</th><th scope="col">MaLAB</th><th scope="col">WebMall</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">交付</th><td>完整法律意见或指定文书</td><td>报价链接、加购或模拟订单</td></tr>
+              <tr><th scope="row">如何判断</th><td>评分模型按案件细则逐条判定，再用法律人员抽查</td><td>核对预设报价集合和环境最终状态</td></tr>
+              <tr><th scope="row">怎样追查</th><td>回看失败条目、答卷原文和评分理由</td><td>回看浏览轨迹、提交链接和购物状态</td></tr>
+            </tbody>
+          </table>
+          <p class="provenance">这份调研依据公开论文、项目页及仓库文档，实验结果为作者报告，未独立运行复现。</p>
+        </section>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>Prakāśa Research · 本页仅汇编公开论文、代码仓库与官方档案中作者报告的数据与方法，未独立重跑实验。</span>
+    <a href="#top">返回页首 ↑</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* ===== 1. 报头粒子波浪 Canvas（遵循 prefers-reduced-motion） ===== */
+  const canvas = document.querySelector('header.site-header canvas');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let rafId = null;
+  let headerVisible = true;
+
+  function renderWave(time) {
+    if (!canvas || !ctx) return;
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rw = Math.round(w * dpr);
+    const rh = Math.round(h * dpr);
+    if (canvas.width !== rw || canvas.height !== rh) {
+      canvas.width = rw;
+      canvas.height = rh;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const t = time * 0.00038;
+    const step = Math.min(h / 28, w / 52);
+    for (let a = -25; a <= 25; a++) {
+      for (let b = -12; b <= 12; b++) {
+        const phase = a * 0.16 + b * 0.13 + t;
+        const x = w * 0.54 + (a * w) / 52;
+        const y = h * 0.52 + step * (b * 0.82 + 3.6 * Math.sin(phase) + 1.6 * Math.cos(a * 0.22 - t));
+        const light = (1 + Math.sin(phase + b * 0.24)) * 0.5;
+        const size = step * (0.2 + 0.44 * light);
+        const alpha = Math.max(0, (1 - Math.abs(a) / 26) * (1 - Math.abs(b) / 14) * 0.8);
+        ctx.fillStyle = `rgba(${Math.round(48 + 102 * light)},${Math.round(115 + 96 * light)},255,${alpha.toFixed(3)})`;
+        ctx.fillRect(x, y, size, size);
+      }
+    }
+    if (!reduceMotion.matches && headerVisible && !document.hidden) {
+      rafId = requestAnimationFrame(renderWave);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function startWave() {
+    if (!canvas || !ctx || rafId !== null) return;
+    if (reduceMotion.matches) {
+      renderWave(0);
+    } else if (headerVisible && !document.hidden) {
+      rafId = requestAnimationFrame(renderWave);
+    }
+  }
+
+  if (canvas && 'IntersectionObserver' in window) {
+    const headerEl = document.querySelector('header.site-header');
+    new IntersectionObserver(entries => {
+      headerVisible = entries[0].isIntersecting;
+      if (headerVisible) startWave();
+    }, { threshold: 0.01 }).observe(headerEl);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && headerVisible) startWave();
+  });
+  window.addEventListener('resize', () => {
+    if (reduceMotion.matches) renderWave(0);
+  }, { passive: true });
+  reduceMotion.addEventListener?.('change', () => startWave());
+  startWave();
+
+  /* ===== 2. 目录筛选、搜索与展开/收起 ===== */
+  const articles = [...document.querySelectorAll('.catalog-item')];
+  const catalogSections = [...document.querySelectorAll('.catalog-section')];
+  const filterChips = [...document.querySelectorAll('.filter-chip')];
+  const searchInput = document.getElementById('search-input');
+  const searchClear = document.getElementById('search-clear');
+  const resultStatus = document.getElementById('result-status');
+  const btnReset = document.getElementById('btn-reset');
+  const btnEmptyReset = document.getElementById('btn-empty-reset');
+  const btnExpandAll = document.getElementById('btn-expand-all');
+  const btnCollapseAll = document.getElementById('btn-collapse-all');
+  const emptyState = document.getElementById('empty-state');
+
+  const totalCount = articles.length;
+  let activeFilter = 'all';
+
+  const articleMeta = articles.map(el => ({
+    el,
+    tags: new Set((el.dataset.tags || '').trim().split(/\s+/).filter(Boolean)),
+    text: el.textContent.toLowerCase().replace(/\s+/g, ' ')
+  }));
+
+  filterChips.forEach(chip => {
+    const key = chip.dataset.filter;
+    const count = key === 'all'
+      ? totalCount
+      : articleMeta.filter(m => m.tags.has(key)).length;
+    const badge = chip.querySelector('.chip-n');
+    if (badge) badge.textContent = `(${count})`;
+  });
+
+  function applyFilter() {
+    const query = searchInput.value.trim().toLowerCase();
+    const tokens = query ? query.split(/\s+/).filter(Boolean) : [];
+    let visibleCount = 0;
+
+    articleMeta.forEach(({ el, tags, text }) => {
+      const matchTag = activeFilter === 'all' || tags.has(activeFilter);
+      const matchQuery = tokens.length === 0 || tokens.every(tok => text.includes(tok));
+      const show = matchTag && matchQuery;
+      el.classList.toggle('is-hidden', !show);
+      if (show) visibleCount++;
+    });
+
+    catalogSections.forEach(sec => {
+      const items = [...sec.querySelectorAll('.catalog-item')];
+      const shown = items.filter(i => !i.classList.contains('is-hidden')).length;
+      sec.classList.toggle('is-hidden', shown === 0);
+      const counter = sec.querySelector('[data-section-counter]');
+      if (counter) {
+        counter.textContent = shown === items.length
+          ? `${items.length} 项`
+          : `显示 ${shown} / ${items.length} 项`;
+      }
+    });
+
+    const isFiltered = activeFilter !== 'all' || tokens.length > 0;
+    resultStatus.innerHTML = `显示 <strong>${visibleCount}</strong> / ${totalCount} 项`;
+    btnReset.classList.toggle('show', isFiltered);
+    searchClear.classList.toggle('show', searchInput.value.length > 0);
+    emptyState.classList.toggle('show', visibleCount === 0);
+
+    updateNavHighlight();
+  }
+
+  function resetAllFilters() {
+    activeFilter = 'all';
+    searchInput.value = '';
+    filterChips.forEach(c => {
+      const on = c.dataset.filter === 'all';
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', String(on));
+    });
+    applyFilter();
+  }
+
+  filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      activeFilter = chip.dataset.filter;
+      filterChips.forEach(c => {
+        const on = c === chip;
+        c.classList.toggle('active', on);
+        c.setAttribute('aria-pressed', String(on));
+      });
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    applyFilter();
+    searchInput.focus();
+  });
+  btnReset.addEventListener('click', resetAllFilters);
+  btnEmptyReset.addEventListener('click', resetAllFilters);
+
+  btnExpandAll.addEventListener('click', () => {
+    articles.forEach(el => {
+      if (!el.classList.contains('is-hidden')) {
+        const d = el.querySelector('details.item-details');
+        if (d) d.open = true;
+      }
+    });
+  });
+
+  btnCollapseAll.addEventListener('click', () => {
+    articles.forEach(el => {
+      const d = el.querySelector('details.item-details');
+      if (d) d.open = false;
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    const tag = document.activeElement?.tagName;
+    if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+      e.preventDefault();
+      searchInput.focus();
+      searchInput.select();
+    } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+      if (searchInput.value) {
+        searchInput.value = '';
+        applyFilter();
+      } else {
+        searchInput.blur();
+      }
+    }
+  });
+
+  /* ===== 3. 总览表与导航直达（若目标板块被筛选隐藏则先重置） ===== */
+  document.querySelectorAll('[data-jump], nav.main-nav a').forEach(link => {
+    link.addEventListener('click', e => {
+      const hash = link.getAttribute('data-jump') || link.getAttribute('href');
+      if (!hash || !hash.startsWith('#')) return;
+      const target = document.querySelector(hash);
+      if (!target) return;
+      if (target.classList.contains('is-hidden')) {
+        e.preventDefault();
+        resetAllFilters();
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+          history.replaceState(null, '', hash);
+        });
+      }
+    });
+  });
+
+  /* ===== 4. 锚点定位自动展开对应 <details> ===== */
+  function revealAnchor() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    if (target.closest('.is-hidden')) {
+      resetAllFilters();
+    }
+    let parentDetails = target.closest('details');
+    while (parentDetails) {
+      parentDetails.open = true;
+      parentDetails = parentDetails.parentElement?.closest('details');
+    }
+    const ownDetails = target.matches('.catalog-item')
+      ? target.querySelector('details.item-details')
+      : null;
+    if (ownDetails) ownDetails.open = true;
+
+    requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+  window.addEventListener('hashchange', revealAnchor);
+  revealAnchor();
+
+  /* ===== 5. Sticky 导航滚动高亮 ===== */
+  const navLinks = [...document.querySelectorAll('nav.main-nav a')];
+  const navInner = document.querySelector('.nav-inner');
+
+  function updateNavHighlight() {
+    const visibleLinks = navLinks.filter(link => {
+      const sec = document.querySelector(link.hash);
+      return sec && !sec.classList.contains('is-hidden');
+    });
+    if (!visibleLinks.length) return;
+
+    let current = visibleLinks[0];
+    for (const link of visibleLinks) {
+      const sec = document.querySelector(link.hash);
+      if (sec.getBoundingClientRect().top <= 125) {
+        current = link;
+      }
+    }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+      current = visibleLinks[visibleLinks.length - 1];
+    }
+
+    navLinks.forEach(link => {
+      const active = link === current;
+      link.classList.toggle('active', active);
+      if (active && navInner) {
+        const lRect = link.getBoundingClientRect();
+        const nRect = navInner.getBoundingClientRect();
+        if (lRect.left < nRect.left || lRect.right > nRect.right) {
+          link.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+        }
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateNavHighlight, { passive: true });
+  applyFilter();
+})();
+</script>
+</body>
+</html>
